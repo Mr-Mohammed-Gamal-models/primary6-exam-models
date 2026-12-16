@@ -423,7 +423,7 @@ $("fin").onclick=function(){var name=$("nm").value.trim();if(!name){alert("Pleas
  var pct=Math.round(SC*100/TOT),ch=pct>=90?"Excellent! 🏆":pct>=70?"Very good! 🌟":pct>=50?"Good, keep trying! 💪":"Let us study more! 📚";
  var msg="Primary 6 English - Model "+M+" - Name: "+name+" - Score: "+SC+" / "+TOT+" ("+pct+"%)";var r=$("result");r.style.display="block";
  r.innerHTML="<div>"+esc(name)+"</div><div class=\"big\">"+SC+" / "+TOT+"</div><div>"+ch+"</div>"+(SC>=TOT?"<p>No mistakes! 🌟</p>":(WRONG.length?'<p style="text-align:left">Mistakes ('+WRONG.length+'): '+esc(WRONG.join(" | "))+"</p>":'<p>You scored '+SC+' of '+TOT+'. Some questions were left unanswered.</p>'));
- r.scrollIntoView({behavior:"smooth"});r.innerHTML+='<button class="btn" id="vc" style="margin-top:10px">🏅 Show my certificate</button>';$("vc").onclick=function(){showCert(name,SC)};showCert(name,SC)};
+ r.scrollIntoView({behavior:"smooth"});r.innerHTML+='<button class="btn" id="vc" style="margin-top:10px">🏅 Show my certificate</button>';$("vc").onclick=function(){showCert(name,SC)};showCert(name,SC);try{sendBox(M);autoSend(M)}catch(e){}};
 
 function fitCert(){var w=Math.min(window.innerWidth-24,1123),k=w/1123;$("cert").style.transform="scale("+k+")";var b=$("certbox");b.style.width=1123*k+"px";b.style.height=794*k+"px"}
 function showCert(name,sc){$("cname").textContent=name;$("cscore").textContent="Score: "+sc+" / "+TOT;var bp=Math.round(sc*100/TOT),bm=bp>=90?"Excellent work!":bp>=70?"Good job!":bp>=50?"Well done, keep going!":"Keep practising, you'll get there!";var be=$("ctmsg");if(be)be.textContent=bm;var d=new Date();$("cdate").textContent="Date: "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();$("certov").style.display="block";fitCert();window.scrollTo(0,0)}
@@ -432,6 +432,105 @@ $("cclose").onclick=function(){$("certov").style.display="none"};
 window.addEventListener("resize",function(){if($("certov").style.display==="block")fitCert()});
 $("back").onclick=function(){location.hash=""};
 function route(){var m=/m=(\d+)/.exec(location.hash);var n=m?parseInt(m[1],10):0;if(n>=1&&n<=50){$("home").style.display="none";$("exam").style.display="block";build(n);window.scrollTo(0,0)}else{$("home").style.display="block";$("exam").style.display="none"}}
+
+/* ---- results: send to the sheet on Finish, and say only what the sheet confirms ---- */
+var SHEET_URL='https://script.google.com/macros/s/AKfycbxtR0JfWdwq3vWRpKCei_i2lhk4K8XXj5MmaVVGYDOXx0GfeSeniPgKuHQGrD1ODLi0/exec';
+var QUEUE='g6queue';
+
+function q_all(){try{return JSON.parse(localStorage.getItem(QUEUE)||'[]')}catch(e){return []}}
+function q_set(a){try{localStorage.setItem(QUEUE,JSON.stringify(a))}catch(e){}}
+function q_key(p){return JSON.stringify(p)}
+function q_has(p){return q_all().some(function(x){return q_key(x)===q_key(p)})}
+function q_push(p){try{var q=q_all();if(!q.some(function(x){return q_key(x)===q_key(p)})){q.push(p);q_set(q)}}catch(e){}}
+function q_drop(p){try{q_set(q_all().filter(function(x){return q_key(x)!==q_key(p)}))}catch(e){}}
+
+/* One POST, one honest answer.
+   'sent'     the sheet answered that it saved the row
+   'rejected' the server answered and did not save it
+   'offline'  the phone was not connected, so nothing was sent
+   'unclear'  no readable answer, so we do not know */
+function post(p){
+ return fetch(SHEET_URL,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
+  .then(function(r){
+    return r.text().then(function(t){
+      if(!r.ok)return 'rejected';
+      var j=null;try{j=JSON.parse(t)}catch(e){}
+      if(j&&typeof j==='object'){ if(j.ok===false||j.error)return 'rejected'; return 'sent' }
+      if(/<html|<body|script function not found/i.test(t||''))return 'rejected';
+      return 'unclear';
+    });
+  },function(){return navigator.onLine===false?'offline':'unclear'});
+}
+
+function payload(n){return {name:((document.getElementById('nm')||{}).value||'').trim(),model:n,score:SC,total:TOT}}
+function sendNote(txt){var el=document.getElementById('g6sendnote');if(el)el.textContent=txt}
+
+function flushQueue(){
+ var a=q_all(); if(!a.length)return;
+ a.forEach(function(p){ post(p).then(function(v){ if(v==='sent')q_drop(p) }) });
+}
+try{window.addEventListener('online',function(){try{flushQueue()}catch(e){}})}catch(e){}
+try{if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){try{flushQueue()}catch(e){}})}else{flushQueue()}}catch(e){}
+
+function sendBox(n){
+ var r=document.getElementById('result'); if(!r)return;
+ var old=document.getElementById('g6sendbox'); if(old)old.parentNode.removeChild(old);
+ var sent=false; try{sent=localStorage.getItem('g6sent_'+n)==='1'}catch(e){}
+ var d=document.createElement('div'); d.id='g6sendbox';
+ d.style.cssText='margin:14px 0;padding:12px 16px;border:3px dashed #7a4fd6;border-radius:18px;font-size:20px;text-align:left;background:#fff';
+ var inner='<div style="margin-bottom:8px">Result to Mr Mohammed: <b>Model '+n+'</b>, <b>'+SC+' / '+TOT+'</b></div>';
+ if(sent){inner+='<span id="g6sendnote" style="font-size:17px;color:#5a6486">Sent to Mr Mohammed. Thank you!</span>'}
+ else{inner+='<button class="btn sm" id="g6sendbtn">Send my result</button> <span id="g6sendnote" style="font-size:17px;color:#5a6486"></span>'}
+ d.innerHTML=inner;
+ r.appendChild(d);
+ var b=document.getElementById('g6sendbtn'); if(b)b.onclick=function(){sendResult(n)};
+ if(!sent&&q_has(payload(n)))sendNote('Not sent yet. Press Send my result.');
+}
+
+function sendResult(n){
+ var b=document.getElementById('g6sendbtn'),note=document.getElementById('g6sendnote');
+ if(!b||b.disabled)return;
+ var p=payload(n);
+ if(!p.name){if(note)note.textContent='Write your name first.';return}
+ b.disabled=true; if(note)note.textContent='Sending...';
+ post(p).then(function(v){
+  if(v==='sent'){
+   try{localStorage.setItem('g6sent_'+n,'1')}catch(e){}
+   q_drop(p);
+   if(note)note.textContent='Sent to Mr Mohammed. Thank you!';
+  } else if(v==='rejected'){
+   b.disabled=false;
+   if(note)note.textContent='He did not get it. Press Send my result again.';
+  } else if(v==='offline'){
+   q_push(p); b.disabled=false;
+   if(note)note.textContent='No internet now. Your result is saved and will send when you are back online.';
+  } else {
+   q_push(p); b.disabled=false;
+   if(note)note.textContent='We could not confirm it reached him. It will try again next time you open the page.';
+  }
+ });
+}
+
+function autoSend(n){
+ try{ if(localStorage.getItem('g6sent_'+n)==='1')return }catch(e){}
+ var p=payload(n);
+ if(!p.name)return;
+ post(p).then(function(v){
+  if(v==='sent'){
+   try{localStorage.setItem('g6sent_'+n,'1')}catch(e){}
+   q_drop(p);
+   sendNote('Sent to Mr Mohammed. Thank you!');
+  } else if(v==='rejected'){
+   sendNote('Your result did not reach Mr Mohammed. Press Send my result above.');
+  } else if(v==='offline'){
+   q_push(p);
+   sendNote('No internet now. Your result is saved and will send when you are back online.');
+  } else {
+   q_push(p);
+   sendNote('We could not confirm it reached him. It will try again next time you open the page.');
+  }
+ });
+}
 
 /* ---- timer: starts the moment a model is opened, cannot be stopped ---- */
 var G6_MIN=30,G6_TIMER=null,G6_LEFT=0,G6_N=0;
