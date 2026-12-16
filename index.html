@@ -152,10 +152,43 @@ h2 small{border:0;border-radius:20px}
 #toast.good{background:linear-gradient(135deg,#1fc16b,#19a7ff)}#toast.bad{background:linear-gradient(135deg,#ff5a5a,#8c5cf0)}
 #certov .bar button{border:0;border-radius:30px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
 </style>
-</head><body><div class="wrap">
-<div class="title">⭐ Primary 6 English Exam ⭐<div style="font-size:30px">Mr. Mohammed Gamal</div></div>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;700&display=swap" rel="stylesheet"><style id="g6port">
+/* ---- banner style F (same as Prep 3): Playfair name, cream card, gold rule ---- */
+.hero.vF{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:#FFFDF6;border:1px solid #EFE6D2;border-top:3px solid #C9A227;
+ box-shadow:0 4px 14px rgba(90,70,20,.08);padding:12px 16px;border-radius:16px;margin:10px 0}
+.hero.vF .heroText{min-width:0}
+.hero.vF .vFeyebrow{font-family:'Inter',system-ui,sans-serif;font-size:9px;font-weight:700;letter-spacing:2.6px;color:#A08A4E}
+.hero.vF .vFname{font-family:'Playfair Display',Georgia,serif;font-size:clamp(19px,5.9vw,26px);
+ font-weight:700;font-style:italic;line-height:1.15;letter-spacing:-.2px;color:#20180C;
+ margin:4px 0 1px;text-align:left;overflow-wrap:break-word}
+.hero.vF .vFsub{font-family:'Inter',system-ui,sans-serif;font-size:10px;font-weight:700;letter-spacing:2.4px;color:#7A6A45;text-transform:uppercase}
+.hero.vF .vFcount{flex:0 0 auto;text-align:center;border-left:1px solid #EADFC6;padding-left:10px}
+.hero.vF .vFcount b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:clamp(19px,5.6vw,25px);
+ font-weight:700;color:#1F1A0E;line-height:1.1;white-space:nowrap}
+.hero.vF .vFcount span{font-family:'Inter',system-ui,sans-serif;font-size:8px;font-weight:700;letter-spacing:1.4px;color:#A08A4E;text-transform:uppercase}
+@media(max-width:389px){
+ .hero.vF .vFname{font-size:21px}
+ .hero.vF .vFcount b{font-size:22px}
+}
+@media(max-width:339px){
+ .hero.vF{padding:11px 12px;gap:8px}
+ .hero.vF .vFname{font-size:19px}
+ .hero.vF .vFcount{padding-left:8px}
+ .hero.vF .vFcount b{font-size:20px}
+ .hero.vF .vFeyebrow{letter-spacing:2px}
+}
+/* ---- exam bar with the clock ---- */
+#g6bar{position:sticky;top:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:10px;
+ background:#FFFDF6;border:1px solid #EFE6D2;border-bottom:2px solid #C9A227;border-radius:14px;
+ padding:8px 12px;margin:0 0 14px;font-size:17px;color:#3a3222;font-weight:bold;font-family:Arial,Helvetica,sans-serif}
+#g6bclock{background:#fff3b8;border:2px solid #e0a000;border-radius:999px;padding:1px 10px;color:#7a4a00;white-space:nowrap;font-size:17px}
+#g6bclock.low{background:#ffd9d9;border-color:#c0001a;color:#a00010}
+</style></head><body><div class="wrap">
+<header class="hero vF" id="g6hero"><div class="heroText"><div class="vFeyebrow">PRIMARY 6 &middot; ENGLISH</div><h1 class="vFname">Mr. Mohammed Gamal</h1><div class="vFsub">Exam Models</div></div><div class="vFcount"><b>50</b><span>models</span></div></header>
 <div id="home"><div class="note">Choose a model. There are 50 models, each is different. 🎉</div><div class="mgrid" id="mg"></div></div>
 <div id="exam" style="display:none">
+<div id="g6bar"><span id="g6bname">Model</span><span id="g6bclock">&#9201; 30:00</span></div>
 <button class="btn sm gray" id="back">⬅ All models</button>
 <div class="name"><label for="nm">My name:</label><input id="nm" placeholder="Write your name here"></div>
 <h2 class="s1"><span id="mt"></span><small>11 marks</small></h2>
@@ -194,7 +227,7 @@ h2 small{border:0;border-radius:20px}
 <div class="ct-sub">OF APPRECIATION</div>
 <div class="ct-pres">This certificate is proudly presented to</div>
 <div class="ct-name" id="cname"></div>
-<div class="ct-txt">for working hard and doing a <b>great job</b> in the English exam.<br>We are very proud of you. Keep shining! </div>
+<div class="ct-txt">for working hard in the English exam.<br><b id="ctmsg"></b></div>
 <div class="ct-score" id="cscore"></div>
 <div class="ct-foot">
 <div class="ct-date" id="cdate"></div>
@@ -389,15 +422,41 @@ $("nm").oninput=function(){$("nm2").value=this.value};$("nm2").oninput=function(
 $("fin").onclick=function(){var name=$("nm").value.trim();if(!name){alert("Please write your name first ✍️");$("nm").focus();window.scrollTo(0,0);return}
  var pct=Math.round(SC*100/TOT),ch=pct>=90?"Excellent! 🏆":pct>=70?"Very good! 🌟":pct>=50?"Good, keep trying! 💪":"Let us study more! 📚";
  var msg="Primary 6 English - Model "+M+" - Name: "+name+" - Score: "+SC+" / "+TOT+" ("+pct+"%)";var r=$("result");r.style.display="block";
- r.innerHTML="<div>"+esc(name)+"</div><div class=\"big\">"+SC+" / "+TOT+"</div><div>"+ch+"</div>"+(WRONG.length?'<p style="text-align:left">Mistakes ('+WRONG.length+'): '+esc(WRONG.join(" | "))+"</p>":"<p>No mistakes! 🌟</p>");
+ r.innerHTML="<div>"+esc(name)+"</div><div class=\"big\">"+SC+" / "+TOT+"</div><div>"+ch+"</div>"+(SC>=TOT?"<p>No mistakes! 🌟</p>":(WRONG.length?'<p style="text-align:left">Mistakes ('+WRONG.length+'): '+esc(WRONG.join(" | "))+"</p>":'<p>You scored '+SC+' of '+TOT+'. Some questions were left unanswered.</p>'));
  r.scrollIntoView({behavior:"smooth"});r.innerHTML+='<button class="btn" id="vc" style="margin-top:10px">🏅 Show my certificate</button>';$("vc").onclick=function(){showCert(name,SC)};showCert(name,SC)};
 
 function fitCert(){var w=Math.min(window.innerWidth-24,1123),k=w/1123;$("cert").style.transform="scale("+k+")";var b=$("certbox");b.style.width=1123*k+"px";b.style.height=794*k+"px"}
-function showCert(name,sc){$("cname").textContent=name;$("cscore").textContent="Score: "+sc+" / "+TOT;var d=new Date();$("cdate").textContent="Date: "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();$("certov").style.display="block";fitCert();window.scrollTo(0,0)}
+function showCert(name,sc){$("cname").textContent=name;$("cscore").textContent="Score: "+sc+" / "+TOT;var bp=Math.round(sc*100/TOT),bm=bp>=90?"Excellent work!":bp>=70?"Good job!":bp>=50?"Well done, keep going!":"Keep practising, you'll get there!";var be=$("ctmsg");if(be)be.textContent=bm;var d=new Date();$("cdate").textContent="Date: "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();$("certov").style.display="block";fitCert();window.scrollTo(0,0)}
 $("cprint").onclick=function(){var k=$("cert").style.transform;$("cert").style.transform="none";$("certbox").style.width="297mm";$("certbox").style.height="210mm";window.print();setTimeout(fitCert,300)};
 $("cclose").onclick=function(){$("certov").style.display="none"};
 window.addEventListener("resize",function(){if($("certov").style.display==="block")fitCert()});
 $("back").onclick=function(){location.hash=""};
 function route(){var m=/m=(\d+)/.exec(location.hash);var n=m?parseInt(m[1],10):0;if(n>=1&&n<=50){$("home").style.display="none";$("exam").style.display="block";build(n);window.scrollTo(0,0)}else{$("home").style.display="block";$("exam").style.display="none"}}
+
+/* ---- timer: starts the moment a model is opened, cannot be stopped ---- */
+var G6_MIN=30,G6_TIMER=null,G6_LEFT=0,G6_N=0;
+function g6store(n,v){try{if(v===null)localStorage.removeItem('g6t_'+n);else localStorage.setItem('g6t_'+n,String(v))}catch(e){}}
+function g6read(n){try{var v=localStorage.getItem('g6t_'+n);return v===null?null:parseInt(v,10)}catch(e){return null}}
+function g6paint(){var m=Math.floor(G6_LEFT/60),s2=G6_LEFT%60,txt=(m<10?'0':'')+m+':'+(s2<10?'0':'')+s2;
+ var c=document.getElementById('g6bclock');if(c){c.innerHTML='&#9201; '+txt;c.className=G6_LEFT<=300?'low':''}}
+function g6stop(){if(G6_TIMER){clearInterval(G6_TIMER);G6_TIMER=null}}
+function g6start(n,left){g6stop();G6_N=n;G6_LEFT=left;g6paint();
+ G6_TIMER=setInterval(function(){
+  G6_LEFT--;if(G6_LEFT<=0){G6_LEFT=0;g6paint();g6stop();g6store(n,0);try{alert('Time is up! You can still finish and see your score.')}catch(e){};return}
+  g6paint();if(G6_LEFT%5===0)g6store(n,G6_LEFT);
+ },1000)}
+function g6sync(){
+ var mm=/m=(\d+)/.exec(location.hash),n=mm?parseInt(mm[1],10):0;
+ var bar=document.getElementById('g6bar');
+ if(!(n>=1&&n<=50)){g6stop();if(bar)bar.style.display='none';return}
+ if(bar)bar.style.display='flex';
+ var nm=document.getElementById('g6bname');if(nm)nm.textContent='Model '+n;
+ if(G6_TIMER&&G6_N===n)return;
+ var saved=g6read(n),left=(saved===null||isNaN(saved))?G6_MIN*60:saved;
+ if(left<=0){g6stop();G6_N=n;G6_LEFT=0;g6paint();return}
+ g6start(n,left)}
+try{window.addEventListener('beforeunload',function(){if(G6_TIMER)g6store(G6_N,G6_LEFT)})}catch(e){}
+var _g6route=route;
+route=function(){_g6route();try{g6sync()}catch(e){}};
 window.onhashchange=route;route();
 </script></body></html>
