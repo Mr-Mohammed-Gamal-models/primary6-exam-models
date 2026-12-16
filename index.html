@@ -479,8 +479,8 @@ function sendBox(n){
  var d=document.createElement('div'); d.id='g6sendbox';
  d.style.cssText='margin:14px 0;padding:12px 16px;border:3px dashed #7a4fd6;border-radius:18px;font-size:20px;text-align:left;background:#fff';
  var inner='<div style="margin-bottom:8px">Result to Mr Mohammed: <b>Model '+n+'</b>, <b>'+SC+' / '+TOT+'</b></div>';
- if(sent){inner+='<span id="g6sendnote" style="font-size:17px;color:#5a6486">Sent to Mr Mohammed. Thank you!</span>'}
- else{inner+='<button class="btn sm" id="g6sendbtn">Send my result</button> <span id="g6sendnote" style="font-size:17px;color:#5a6486"></span>'}
+ if(sent){inner+='<div style="margin-top:6px"><span id="g6sendnote" style="font-size:17px;color:#5a6486">Sent to Mr Mohammed. Thank you!</span></div>'}
+ else{inner+='<button class="btn sm" id="g6sendbtn">Send my result</button><div style="margin-top:8px"><span id="g6sendnote" style="font-size:17px;color:#5a6486"></span></div>'}
  d.innerHTML=inner;
  r.appendChild(d);
  var b=document.getElementById('g6sendbtn'); if(b)b.onclick=function(){sendResult(n)};
