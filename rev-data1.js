@@ -34,7 +34,7 @@ const UNITS = [
     {type:"mcq", q:"A ______ is a place that the law keeps safe for animals and plants.", opts:["playground","protected area","factory","village"], a:1, why:"A protected area is kept safe by law."},
     {type:"mcq", q:"He ______ go snorkeling in winter. It is too cold.", opts:["don't","doesn't","isn't","aren't"], a:1, why:"He needs doesn't + base verb."},
     {type:"mcq", q:"I ______ walk to school. I always go by bus.", opts:["always","never","often","usually"], a:1, why:"If he always goes by bus, he never walks."},
-    {type:"type", q:"Farmers ______ (harvest) the crops in September.", a:["harvest"], why:"Farmers is plural, so the verb has no -s."},
+    {type:"type", q:"Farmers ______ (harvest) the crops every September.", a:["harvest"], why:"Farmers is plural, so the verb has no -s."},
     {type:"type", q:"______ Mariam listen to music on the bus? (Do / Does)", a:["does"], why:"Mariam = she, so we use Does."},
     {type:"order", q:"Put the words in the correct order.", words:["People","visit","ancient","sites","in","Luxor"], a:"People visit ancient sites in Luxor", why:"Subject + verb + object + place."}
   ]
