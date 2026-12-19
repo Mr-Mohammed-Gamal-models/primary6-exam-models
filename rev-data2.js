@@ -73,8 +73,8 @@ const UNITS2 = [
     {type:"mcq", q:"Did he ______ to the cinema last week?", opts:["went","go","goes","going"], a:1, why:"After Did we use the base verb: go."},
     {type:"mcq", q:"My uncle ______ his car last year.", opts:["buy","buys","bought","buying"], a:2, why:"Last year needs the past simple: bought."},
     {type:"mcq", q:"Benban is one of the world's largest solar ______ .", opts:["parks","stations","panels","supports"], a:1, why:"Benban Solar Park is one of the largest solar stations."},
-    {type:"type", q:"Work on the museum ______ (take) almost 20 years.", a:["took"], why:"Take is irregular: took."},
-    {type:"type", q:"The Grand Egyptian Museum ______ (be) built near the Pyramids.", a:["was"], why:"Singular subject in the past: was."},
+    {type:"type", q:"In the past, work on the museum ______ (take) almost 20 years.", a:["took"], why:"Take is irregular: took."},
+    {type:"type", q:"The Grand Egyptian Museum ______ (be) built near the Pyramids in the past.", a:["was"], why:"Singular subject in the past: was."},
     {type:"order", q:"Put the words in the correct order.", words:["Visitors","can","see","real","mummies","there"], a:"Visitors can see real mummies there", why:"Subject + can + base verb + object."}
   ]
 },
