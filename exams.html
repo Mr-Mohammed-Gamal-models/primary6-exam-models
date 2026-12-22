@@ -15,6 +15,7 @@
  --pink:#ff6b9d; --pink-d:#d6337a; --green:#16a34a; --red:#dc2626;
  --cream:#fff7fb; --ink:#2a1b3d; --ink-soft:#5b4a6f; --card:#fff; --line:#e9d5ff;
  --sun:#ffb703; --shadow:0 6px 0 rgba(91,33,182,.10), 0 10px 24px rgba(42,27,61,.08);
+ --a:#0e9aa7; --a2:#3b4fd8; --gold:#C9A227;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -113,19 +114,32 @@ input.line{width:100%;border:2px solid var(--line);border-radius:12px;padding:9p
 .wrongs li{margin-bottom:6px}
 .sendbox{margin:14px 0;padding:12px;border:3px dashed var(--purple);border-radius:18px;background:#fff;font-size:14px}
 .sendbox .st{font-size:12.5px;color:var(--ink-soft)}
-#certov{display:none;position:fixed;inset:0;background:rgba(42,27,61,.6);z-index:60;padding:12px;overflow:auto}
-#certbox{max-width:520px;margin:16px auto;background:#fff;border-radius:20px;padding:14px}
-#cert{background:linear-gradient(160deg,#fffdf7,#f7f0ff);border:6px double var(--purple);border-radius:14px;padding:18px 14px;text-align:center}
-#cert .t{font-family:"Playfair Display",serif;font-size:22px;color:var(--purple-d)}
-#cert .who{font-size:20px;font-weight:700;margin:10px 0 2px}
-#cert .txt{font-size:13px;color:var(--ink-soft)}
-#cert .sc{font-size:26px;font-weight:700;color:var(--pink-d);margin-top:8px}
-#cert .sig{margin-top:14px;font-family:"Playfair Display",serif;font-style:italic;font-size:20px}
-.certbar{display:flex;gap:8px;margin-bottom:8px}
-.certbar button{flex:1;border:0;border-radius:11px;padding:10px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#2a1b3d;color:#fff;border-radius:12px;padding:9px 16px;font-size:14px;opacity:0;transition:opacity .2s;z-index:80;pointer-events:none}
-#toast.show{opacity:1}
-@media print{#certov{position:static;background:#fff;padding:0}#certbox{margin:0;padding:0}.certbar{display:none}body{background:#fff}}
+/* certificate - same design as the Prep 2 exam site */
+#certov{display:none;position:fixed;inset:0;background:rgba(20,20,60,.9);z-index:20000;overflow:auto;padding:12px;text-align:center}
+#certbox{margin:0 auto;position:relative;direction:ltr}
+#certov .bar{margin:10px 0}
+#certov .bar button{font-family:inherit;font-size:16px;font-weight:700;border:0;border-radius:22px;padding:10px 18px;margin:4px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#cert{direction:ltr;transform-origin:top left;line-height:1.2;font-weight:normal;font-size:16px;width:1123px;height:794px;position:relative;background:linear-gradient(135deg,#fffdf2,#fff3d6);font-family:Georgia,'Times New Roman',serif;color:#2a2a5a;overflow:hidden;margin:0 auto}
+.ct-b1{position:absolute;inset:14px;border:10px solid var(--gold);border-radius:20px}
+.ct-b2{position:absolute;inset:36px;border:4px dashed var(--a);border-radius:14px}
+.ct-b3{position:absolute;inset:50px;border:3px solid var(--a2);border-radius:10px}
+.ct-corner{position:absolute;width:90px;height:90px}
+.ct-c1{left:62px;top:62px}.ct-c2{right:62px;top:62px;transform:scaleX(-1)}.ct-c3{left:62px;bottom:62px;transform:scaleY(-1)}.ct-c4{right:62px;bottom:62px;transform:scale(-1,-1)}
+.ct-in{position:absolute;inset:70px 90px;text-align:center}
+.ct-top{font-family:Arial,sans-serif;font-weight:700;font-size:22px;letter-spacing:4px;color:var(--a);margin-top:6px}
+#cert h1{margin:6px 0 0;font-size:74px;line-height:1;font-style:italic;color:#0e9aa7;background:linear-gradient(90deg,var(--a),var(--a2),#d6417f,#e0661f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ct-sub{font-size:26px;margin-top:6px;color:var(--a2);font-family:Arial,sans-serif;font-weight:700;letter-spacing:2px}
+.ct-pres{font-size:26px;margin-top:20px;font-style:italic;color:#444}
+.ct-name{font-size:66px;font-weight:700;color:#d6417f;margin:6px auto 0;border-bottom:5px solid var(--gold);display:inline-block;min-width:520px;padding:0 24px;font-family:'Brush Script MT','Segoe Script',cursive,Georgia}
+.ct-txt{font-size:26px;margin-top:18px;line-height:1.5;color:#333}
+.ct-txt b{color:var(--a)}
+.ct-score{display:inline-block;margin-top:10px;background:#fff;border:4px solid #1a9a5a;color:#0b7a28;border-radius:40px;padding:6px 30px;font-size:29px;font-weight:700;font-family:Arial,sans-serif}
+.ct-foot{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-around;align-items:flex-end;font-family:Arial,sans-serif}
+.ct-sig{width:300px;text-align:center}.ct-sig .ct-l{border-top:3px solid #2a2a5a;margin-top:6px;padding-top:4px;font-size:25px;font-weight:700}
+.ct-sig small{font-size:17px;color:#555;display:block}
+.ct-sig .ct-s{font-family:'Brush Script MT','Segoe Script',cursive,Georgia;font-size:38px;color:var(--a);height:44px;white-space:nowrap}
+.ct-date{font-size:21px;font-weight:700}
+@media print{@page{size:A4 landscape;margin:0}body *{visibility:hidden}#certov,#certov *{visibility:visible}#certov{position:absolute;left:0;top:0;width:100%;background:#fff;padding:0;overflow:visible}#certov .bar{display:none}#certbox{width:297mm!important;height:210mm!important}#cert{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -161,24 +175,26 @@ input.line{width:100%;border:2px solid var(--line);border-radius:12px;padding:9p
 
 </div>
 
-<div id="certov">
-  <div id="certbox">
-    <div class="certbar">
-      <button id="cprint" style="background:#16a34a;color:#fff">🖨 اطبع / احفظ PDF</button>
-      <button id="cclose" style="background:#fff;color:#5b21b6;border:2px solid #d8b4fe">اقفل ✖</button>
-    </div>
-    <div id="cert">
-      <div class="t">Certificate of Achievement</div>
-      <div class="txt">This certificate is presented to</div>
-      <div class="who" id="cname">Student</div>
-      <div class="txt" id="cmodel">Model 1</div>
-      <div class="sc" id="cscore">0 / 30</div>
-      <div class="txt" id="ctxt">for working hard in the English exam.</div>
-      <div class="sig">Mr. Mohammed Gamal</div>
-      <div class="txt" id="cdate"></div>
-    </div>
-  </div>
-</div>
+<div id="certov"><div class="bar"><button id="cprint" style="background:#1a9a4a;color:#fff">Print / Save as PDF</button><button id="cclose" style="background:#fff;color:#243056">Close &#10007;</button></div>
+<div id="certbox"><div id="cert">
+<div class="ct-b1"></div><div class="ct-b2"></div><div class="ct-b3"></div>
+<svg class="ct-corner ct-c1" viewBox="0 0 90 90"><path d="M0 0h90v14H14v76H0z" fill="#d6a21c"/><circle cx="34" cy="34" r="12" fill="#0e9aa7"/><circle cx="34" cy="34" r="5" fill="#fff"/></svg>
+<svg class="ct-corner ct-c2" viewBox="0 0 90 90"><path d="M0 0h90v14H14v76H0z" fill="#d6a21c"/><circle cx="34" cy="34" r="12" fill="#3b4fd8"/><circle cx="34" cy="34" r="5" fill="#fff"/></svg>
+<svg class="ct-corner ct-c3" viewBox="0 0 90 90"><path d="M0 0h90v14H14v76H0z" fill="#d6a21c"/><circle cx="34" cy="34" r="12" fill="#12B981"/><circle cx="34" cy="34" r="5" fill="#fff"/></svg>
+<svg class="ct-corner ct-c4" viewBox="0 0 90 90"><path d="M0 0h90v14H14v76H0z" fill="#d6a21c"/><circle cx="34" cy="34" r="12" fill="#F0554E"/><circle cx="34" cy="34" r="5" fill="#fff"/></svg>
+<div class="ct-in">
+<div class="ct-top">PRIMARY 6 ENGLISH</div>
+<h1>Certificate</h1>
+<div class="ct-sub">OF APPRECIATION</div>
+<div class="ct-pres">This certificate is proudly presented to</div>
+<div class="ct-name" id="cname">Student</div>
+<div class="ct-txt">for working hard in the English exam.<br><b id="ctmsg"></b></div>
+<div class="ct-score" id="cscore">Score: 0 / 30</div>
+<div class="ct-foot">
+<div class="ct-date" id="cdate"></div>
+<svg width="120" height="130" viewBox="0 0 120 130"><path d="M30 0l20 50h20L90 0z" fill="#0e9aa7"/><path d="M42 0l18 46 18-46z" fill="#d6417f"/><circle cx="60" cy="82" r="40" fill="#f5b800" stroke="#c98c00" stroke-width="5"/><circle cx="60" cy="82" r="30" fill="#ffd84a" stroke="#fff" stroke-width="3"/><path d="M60 58l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#d6417f"/></svg>
+<div class="ct-sig"><div class="ct-s">Mohammed Gamal</div><div class="ct-l">Mr. Mohammed Gamal<small>English Teacher</small></div></div>
+</div></div></div></div></div>
 <div id="toast"></div>
 
 <script src="exams-data1.js"></script>
@@ -555,14 +571,26 @@ function finish(auto){
  showCert(name,sc,m);
  sendResult(m,sc,name);
 }
-function showCert(name,sc,m){
- $('cname').textContent=name||'Student';
- $('cmodel').textContent=m.title+' · '+m.writing.title;
- $('cscore').textContent=fmt(sc)+' / 30';
- $('ctxt').textContent= sc>=27?'Excellent work!':(sc>=24?'Good job!':(sc>=18?'Well done!':'Keep practising!'));
- $('cdate').textContent=new Date().toLocaleDateString('en-GB');
- $('certov').style.display='block';
+function fitCert(){
+ var w=Math.min(window.innerWidth-24,1123), k=w/1123;
+ $('cert').style.transform='scale('+k+')';
+ var b=$('certbox'); b.style.width=(1123*k)+'px'; b.style.height=(794*k)+'px';
 }
+function bandMsg(pct){
+ return pct>=90?'Excellent work!':pct>=70?'Good job!':pct>=50?'Well done, keep going!':"Keep practising, you'll get there!";
+}
+function showCert(name,sc,m){
+ var pct=TOTAL?Math.round(sc*100/TOTAL):0;
+ $('cname').textContent=name||'Student';
+ $('cscore').textContent='Score: '+fmt(sc)+' / '+TOTAL+'  ('+pct+'%)';
+ $('ctmsg').textContent='Model '+m.id+' \u00b7 '+bandMsg(pct);
+ var d=new Date();
+ $('cdate').textContent='Date: '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear();
+ $('certov').style.display='block';
+ fitCert();
+ window.scrollTo(0,0);
+}
+window.addEventListener('resize',function(){ if($('certov').style.display==='block')fitCert() });
 $('finishBtn').onclick=function(){ finish(false) };
 $('cprint').onclick=function(){ window.print() };
 $('cclose').onclick=function(){ $('certov').style.display='none' };
