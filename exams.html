@@ -310,7 +310,8 @@ function render(m){
  /* ---- A. Listening ---- */
  h+=secHTML('A. Listening · الاستماع','٢ درجة');
  h+='<div class="listenbox"><div class="row"><button id="playBtn">▶ اسمع</button><button class="stop" id="stopBtn">⏹ وقف</button><button class="stop" id="scriptBtn">شوف السكريبت</button></div>'+
-    '<div class="hint">مفيش صوت مرفق بالامتحان، فالموقع بيقرا نص الاستماع بصوت الموبايل. اسمع الأول وبعدين حل.</div>'+
+    '<audio id="aud" preload="none" style="display:none"></audio>'+
+    '<div class="hint" id="listenHint">اسمع نص الاستماع الأول، وبعدين حل الأسئلة.</div>'+
     '<div id="scriptBox" class="en">'+esc(m.script)+'</div></div>';
  m.listen.forEach(function(it,i){
   h+='<div class="q" id="q_l'+i+'"><div class="qh"><span class="qn">'+(i+1)+'</span><span class="qtext"><span class="en">'+esc(it.t)+'</span></span><span class="qm">0.5 درجة</span></div>'+
@@ -391,8 +392,8 @@ function render(m){
 
 /* ================= binding ================= */
 function bind(m){
- $('playBtn').onclick=function(){ speak(m.script) };
- $('stopBtn').onclick=function(){ try{window.speechSynthesis.cancel()}catch(e){} };
+ $('playBtn').onclick=function(){ playListening(m) };
+ $('stopBtn').onclick=function(){ stopListening() };
  $('scriptBtn').onclick=function(){ var b=$('scriptBox'); var on=b.style.display==='block'; b.style.display=on?'none':'block'; this.textContent=on?'شوف السكريبت':'اخفي السكريبت' };
 
  /* listening */
@@ -588,7 +589,31 @@ function doSend(p,mid){
  });
 }
 
-/* ================= speech ================= */
+/* ================= listening audio ================= */
+var AUDIO_BASE='audio/';
+function audioSrc(m){ return AUDIO_BASE+'m'+(m.id<10?'0':'')+m.id+'.mp3' }
+function playListening(m){
+ var a=$('aud'); if(!a)return;
+ if(!a.dataset.ready){
+  a.src=audioSrc(m);
+  a.dataset.ready='1';
+  a.onerror=function(){
+   $('listenHint').textContent='الصوت مش متاح دلوقتي، فالموقع هيقرا النص بصوت الموبايل.';
+   a.dataset.failed='1'; speak(m.script);
+  };
+ }
+ if(a.dataset.failed){ speak(m.script); return }
+ try{ window.speechSynthesis&&window.speechSynthesis.cancel() }catch(e){}
+ a.currentTime=0;
+ var pr=a.play();
+ if(pr&&pr.catch)pr.catch(function(){ speak(m.script) });
+}
+function stopListening(){
+ var a=$('aud'); if(a){ try{a.pause()}catch(e){} }
+ try{window.speechSynthesis.cancel()}catch(e){}
+}
+
+/* ================= speech (fallback only) ================= */
 var voice=null;
 function pickVoice(){
  try{
