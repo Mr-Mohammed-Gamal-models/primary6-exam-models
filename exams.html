@@ -384,8 +384,8 @@ function render(m){
      '<div class="ansbox"><label class="anslbl" for="ta_o'+i+'">اكتب إجابتك هنا:</label>'+
      '<textarea class="ans" id="ta_o'+i+'" placeholder="Type your answer here..."></textarea>'+
      '<div class="ansrow"><button class="btn sm confirmbtn" data-confirm="o'+i+'">تأكيد الإجابة</button>'+
-     '<button class="btn sm gray modelbtn" id="mb_o'+i+'" data-model="o'+i+'" disabled>شوف الموديل إجابة 🔒</button></div>'+
-     '<div class="lockhint" id="lh_o'+i+'">اكتب إجابتك الأول، وبعدها الموديل إجابة بتتفتح.</div>'+
+     '<button class="btn sm gray modelbtn" id="mb_o'+i+'" data-model="o'+i+'" disabled>شوف الإجابة 🔒</button></div>'+
+     '<div class="lockhint" id="lh_o'+i+'">اكتب إجابتك الأول، وبعدها تقدر تشوف الإجابة.</div>'+
      '<div class="lockbadge" id="lb_o'+i+'">✔ إجابتك متأكدة ومقفولة، مش هتقدر تغيرها.</div>'+
      '<div class="modelbox" id="mx_o'+i+'"></div>'+
      '<div class="fb" id="fb_o'+i+'"></div></div></div>';
@@ -421,8 +421,8 @@ function render(m){
     '<textarea class="ans" id="ta_w" style="min-height:130px" placeholder="Write your paragraph here..."></textarea>'+
     '<div style="font-size:12.5px;color:#5b4a6f;margin-top:4px" id="wc">0 كلمة</div>'+
     '<div class="ansrow"><button class="btn sm confirmbtn" data-confirm="w">تأكيد الإجابة</button>'+
-    '<button class="btn sm gray modelbtn" id="mb_w" data-model="w" disabled>شوف الموديل إجابة 🔒</button></div>'+
-    '<div class="lockhint" id="lh_w">اكتب إجابتك الأول، وبعدها الموديل إجابة بتتفتح.</div>'+
+    '<button class="btn sm gray modelbtn" id="mb_w" data-model="w" disabled>شوف الإجابة 🔒</button></div>'+
+    '<div class="lockhint" id="lh_w">اكتب إجابتك الأول، وبعدها تقدر تشوف الإجابة.</div>'+
     '<div class="lockbadge" id="lb_w">✔ إجابتك متأكدة ومقفولة، مش هتقدر تغيرها.</div>'+
     '<div class="modelbox" id="mx_w"></div>'+
     '<div class="fb" id="fb_w"></div></div></div>';
@@ -583,7 +583,7 @@ function lockBox(qid,withMark){
  ta.readOnly=true; ta.classList.add('locked'); ta.setAttribute('aria-readonly','true');
  var cb=document.querySelector('[data-confirm="'+qid+'"]');
  if(cb){ cb.disabled=true; cb.textContent='الإجابة متأكدة ✔'; }
- var mb=$('mb_'+qid); if(mb){ mb.disabled=false; mb.innerHTML='شوف الموديل إجابة'; }
+ var mb=$('mb_'+qid); if(mb){ mb.disabled=false; mb.innerHTML='شوف الإجابة'; }
  var lh=$('lh_'+qid); if(lh){ lh.className='lockhint'; lh.textContent=''; lh.style.display='none'; }
  var lb=$('lb_'+qid); if(lb)lb.className='lockbadge on';
 }
@@ -601,7 +601,7 @@ function restoreWritten(m){
   ta.value=rec.t||'';
   var r=(qid==='w')?calcWriting(m):calcOpen(m,+qid.slice(1));
   addMark(qid,r.full,rec.m||0);
-  fb('fb_'+qid,r.cls,(rec.m>0?'✔ ':'✘ ')+fmt(rec.m||0)+'/'+fmt(r.full)+(rec.m>0?'':' — راجع الموديل إجابة'),r.why,null);
+  fb('fb_'+qid,r.cls,(rec.m>0?'✔ ':'✘ ')+fmt(rec.m||0)+'/'+fmt(r.full)+(rec.m>0?'':' — راجع الإجابة'),r.why,null);
   lockBox(qid,true);
  });
 }
@@ -625,7 +625,7 @@ function finish(auto){
  m.form.forEach(function(it,i){ var g=got['f'+i]; if(g&&g.mark<g.full) wrong.push('Correct form '+(i+1)+': '+it.a) });
  m.order.forEach(function(it,i){ var g=got['ord'+i]; if(g&&g.mark<g.full) wrong.push('Order '+(i+1)+': '+it.a) });
  m.punct.forEach(function(it,i){ var g=got['p'+i]; if(g&&g.mark<g.full) wrong.push('Punctuation '+(i+1)+': '+it.a) });
- if(got['w']&&got['w'].mark<7) wrong.push('Writing: راجع الموديل إجابة');
+ if(got['w']&&got['w'].mark<7) wrong.push('Writing: راجع الإجابة');
 
  var r=$('result');
  r.innerHTML='<div class="scorecard"><div class="sub">'+esc(m.title)+'</div><div class="big">'+fmt(sc)+' / 30</div><div class="msg">'+msg+'</div>'+
