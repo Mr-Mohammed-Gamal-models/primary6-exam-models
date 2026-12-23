@@ -90,7 +90,7 @@ window.EXAMS.push(
   {q:"She .................... (not study) for the test now; she is watching TV.", a:"isn't studying", why:"now → مضارع مستمر منفي: isn't studying."}
  ],
  order:[
-  {words:"garden - weeds - I - the - from - pull out.", a:"I pull out the weeds from the garden.", why:"الفاعل I + الفعل pull out + المفعول the weeds + from the garden."},
+  {words:"garden - weeds - I - the - from - pull out.", a:"I pull out the weeds from the garden.", alt:["I pull out weeds from the garden."], why:"الفاعل I + الفعل pull out + المفعول the weeds + from the garden."},
   {words:"ride - Friday - will - on - He - a bike.", a:"He will ride a bike on Friday.", why:"He + will + الفعل ride + on Friday."}
  ],
  punct:[

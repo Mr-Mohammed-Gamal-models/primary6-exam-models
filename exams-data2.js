@@ -90,7 +90,7 @@ window.EXAMS.push(
   {q:"You .................... (should) eat too much junk food.", a:"shouldn't", why:"نصيحة بعدم أكل الأكل غير الصحي → shouldn't."}
  ],
  order:[
-  {words:"lights - should - off - turn - We - don't - them - need - we - when.", a:"We should turn off the lights when we don't need them.", why:"We + should + turn off + the lights + when we don't need them."},
+  {words:"lights - should - off - turn - We - don't - them - need - we - when.", a:"We should turn off lights when we don't need them.", why:"We + should + turn off + lights + when we don't need them."},
   {words:"really - I'm - in - interested - Egypt - ancient.", a:"I'm really interested in ancient Egypt.", why:"I'm + really + interested + in + ancient Egypt."}
  ],
  punct:[

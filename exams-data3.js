@@ -244,7 +244,7 @@ window.EXAMS.push(
  ],
  order:[
   {words:"clean - keep - We - our - must - environment.", a:"We must keep our environment clean.", why:"We + must + keep + our environment + clean."},
-  {words:"did - When - Egyptians - build - the - High Dam?", a:"When did the Egyptians build the High Dam?", why:"When + did + the Egyptians + build + the High Dam."}
+  {words:"did - When - Egyptians - build - the - High Dam?", a:"When did Egyptians build the High Dam?", why:"When + did + Egyptians + build + the High Dam."}
  ],
  punct:[
   {q:"yes, i visited Aswan last winter", a:"Yes, I visited Aswan last winter.", why:"Yes في الأول بحرف كبير، وI دائمًا بحرف كبير، والنهاية نقطة."},

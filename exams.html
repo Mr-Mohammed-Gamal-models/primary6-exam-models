@@ -511,7 +511,8 @@ function checkForm(m,i){
 }
 function checkOrder(m,i){
  var inp=$('in_o'+i); if(!inp)return;
- var want=m.order[i].a, ok=sameSentence(inp.value,want);
+ var it=m.order[i], want=it.a;
+ var ok=sameSentence(inp.value,want) || (it.alt||[]).some(function(x){return sameSentence(inp.value,x)});
  addMark('ord'+i,M.order,ok?M.order:0);
  fb('fb_ord'+i,ok?'ok':'no',(ok?'✔ ١/١':'✘ ٠/١'),m.order[i].why,want);
 }
