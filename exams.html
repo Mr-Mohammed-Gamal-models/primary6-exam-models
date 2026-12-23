@@ -98,6 +98,19 @@ input.line{width:100%;border:2px solid var(--line);border-radius:12px;padding:9p
 .fb .model{margin-top:6px;background:#fff;border-radius:9px;padding:7px 9px;font-size:13px}
 .fb .model b{color:var(--purple-d)}
 .checkbtn{margin-top:8px}
+.ansbox{background:#f7f3ff;border:2px dashed #b79cff;border-radius:14px;padding:10px;margin-top:8px}
+.anslbl{display:block;font-weight:700;font-size:13px;color:#5b21b6;margin-bottom:6px}
+.ansbox textarea.ans{background:#fff;border:2px solid #b79cff;min-height:78px}
+.ansbox textarea.ans.locked{background:#ece7f7;border-color:#c9bdf0;color:#3f3a55;cursor:not-allowed;box-shadow:inset 0 0 0 2px #d9cff2}
+.ansrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn[disabled]{opacity:.55;filter:grayscale(.55);cursor:not-allowed;box-shadow:none;transform:none}
+.lockhint{font-size:12.5px;color:#8a7ba8;margin-top:6px}
+.lockhint.warn{color:#c2410c;font-weight:700}
+.lockbadge{display:none;font-size:12.5px;color:#0f7a37;font-weight:700;margin-top:6px}
+.lockbadge.on{display:block}
+.modelbox{display:none;margin-top:8px;background:#fff;border:2px solid #9be0b6;border-radius:12px;padding:9px 10px;font-size:13px}
+.modelbox.on{display:block}
+.modelbox b{color:#0f7a37}
 .listenbox{background:#fff8fc;border:2px dashed var(--pink);border-radius:14px;padding:10px;margin-top:8px}
 .listenbox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .listenbox button{border:0;border-radius:11px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--pink);color:#fff;box-shadow:0 3px 0 var(--pink-d)}
@@ -368,9 +381,14 @@ function render(m){
  m.read.open.forEach(function(it,i){
   var mk=M.open[i]||1.5;
   h+='<div style="margin-top:12px"><div class="en" style="font-size:14.5px;font-weight:700">'+(i+3)+'. '+esc(it.q)+' <span class="qm">'+fmt(mk)+' درجة</span></div>'+
-     '<textarea class="ans" id="ta_o'+i+'" placeholder="Write your answer here..."></textarea>'+
-     '<button class="btn sm checkbtn" data-open="'+i+'">صحح إجابتي</button>'+
-     '<div class="fb" id="fb_o'+i+'"></div></div>';
+     '<div class="ansbox"><label class="anslbl" for="ta_o'+i+'">اكتب إجابتك هنا:</label>'+
+     '<textarea class="ans" id="ta_o'+i+'" placeholder="Type your answer here..."></textarea>'+
+     '<div class="ansrow"><button class="btn sm confirmbtn" data-confirm="o'+i+'">تأكيد الإجابة</button>'+
+     '<button class="btn sm gray modelbtn" id="mb_o'+i+'" data-model="o'+i+'" disabled>شوف الموديل إجابة 🔒</button></div>'+
+     '<div class="lockhint" id="lh_o'+i+'">اكتب إجابتك الأول، وبعدها الموديل إجابة بتتفتح.</div>'+
+     '<div class="lockbadge" id="lb_o'+i+'">✔ إجابتك متأكدة ومقفولة، مش هتقدر تغيرها.</div>'+
+     '<div class="modelbox" id="mx_o'+i+'"></div>'+
+     '<div class="fb" id="fb_o'+i+'"></div></div></div>';
  });
  h+='</div>';
 
@@ -399,10 +417,15 @@ function render(m){
 
  h+='<div class="q"><div class="qh"><span class="qn">8</span><span class="qtext">Write a text of SIXTY (60) words:<span class="en">'+esc(m.writing.type)+' · '+esc(m.writing.title)+'</span></span><span class="qm">٧ درجات</span></div>'+
     '<div style="font-size:13.5px;color:#5b4a6f;margin-top:4px">Guiding elements: <b class="en" style="display:inline">'+esc(m.writing.hints)+'</b></div>'+
+    '<div class="ansbox"><label class="anslbl" for="ta_w">اكتب إجابتك هنا:</label>'+
     '<textarea class="ans" id="ta_w" style="min-height:130px" placeholder="Write your paragraph here..."></textarea>'+
     '<div style="font-size:12.5px;color:#5b4a6f;margin-top:4px" id="wc">0 كلمة</div>'+
-    '<button class="btn sm checkbtn" data-write="1">صحح كتابتي</button>'+
-    '<div class="fb" id="fb_w"></div></div>';
+    '<div class="ansrow"><button class="btn sm confirmbtn" data-confirm="w">تأكيد الإجابة</button>'+
+    '<button class="btn sm gray modelbtn" id="mb_w" data-model="w" disabled>شوف الموديل إجابة 🔒</button></div>'+
+    '<div class="lockhint" id="lh_w">اكتب إجابتك الأول، وبعدها الموديل إجابة بتتفتح.</div>'+
+    '<div class="lockbadge" id="lb_w">✔ إجابتك متأكدة ومقفولة، مش هتقدر تغيرها.</div>'+
+    '<div class="modelbox" id="mx_w"></div>'+
+    '<div class="fb" id="fb_w"></div></div></div>';
 
  $('paper').innerHTML=h;
  bind(m);
@@ -457,11 +480,11 @@ function bind(m){
  });
 
  /* open answers */
- Array.prototype.forEach.call(document.querySelectorAll('[data-open]'),function(b){
-  b.onclick=function(){ gradeOpen(m,+b.dataset.open) };
+ Array.prototype.forEach.call(document.querySelectorAll('[data-confirm]'),function(b){
+  b.onclick=function(){ confirmWritten(m,b.dataset.confirm) };
  });
- Array.prototype.forEach.call(document.querySelectorAll('[data-write]'),function(b){
-  b.onclick=function(){ gradeWriting(m) };
+ Array.prototype.forEach.call(document.querySelectorAll('[data-model]'),function(b){
+  b.onclick=function(){ showModel(m,b.dataset.model) };
  });
 
  /* form */
@@ -484,7 +507,8 @@ function bind(m){
  });
  /* word count */
  var ta=$('ta_w');
- ta.oninput=function(){ $('wc').textContent=words(ta.value).length+' كلمة' };
+ if(ta)ta.oninput=function(){ $('wc').textContent=words(ta.value).length+' كلمة' };
+ restoreWritten(m);
 }
 
 /* ================= marking ================= */
@@ -522,24 +546,64 @@ function checkPunct(m,i){
  addMark('p'+i,M.punct,r.marks);
  fb('fb_p'+i,r.marks===2?'ok':(r.marks===1?'part':'no'),(r.marks===2?'✔ ':'')+r.marks+'/٢ — '+r.note,m.punct[i].why,want);
 }
-function gradeOpen(m,i){
+function storeAll(){ try{return JSON.parse(localStorage.getItem('p6ans_'+cur.id)||'{}')}catch(e){return {}} }
+function storePut(qid,rec){ var a=storeAll(); a[qid]=rec; try{localStorage.setItem('p6ans_'+cur.id,JSON.stringify(a))}catch(e){} }
+
+function calcOpen(m,i){
  var it=m.read.open[i], txt=$('ta_o'+i).value, full=M.open[i]||1.5;
  var w=words(txt).length, cov=coverage(txt,it.keys);
  var ok=(w>=2 && cov>=0.35);
- var mark=ok?full:0;
- addMark('o'+i,full,mark);
- fb('fb_o'+i,ok?'ok':'no',(ok?'✔ '+fmt(mark)+'/'+fmt(full):'✘ ٠/'+fmt(full)+' — إجابتك ناقصة'),it.why,it.model);
+ return {full:full, mark:ok?full:0, cls:ok?'ok':'no',
+   head:(ok?'✔ '+fmt(full)+'/'+fmt(full):'✘ ٠/'+fmt(full)+' — إجابتك ناقصة'), why:it.why, model:it.model};
 }
-function gradeWriting(m){
+function calcWriting(m){
  var it=m.writing, txt=$('ta_w').value, w=words(txt).length, cov=coverage(txt,it.keys);
  var len=w>=55?2:(w>=40?1:0);
  var ideas=cov>=0.5?3:(cov>=0.35?2:(cov>=0.2?1:0));
  var sents=(txt.match(/[.!?]/g)||[]).length;
  var struct=sents>=4?2:(sents>=2?1:0);
  var mark=Math.min(7,len+ideas+struct);
- addMark('w',7,mark);
- var cls=mark>=6?'ok':(mark>=3?'part':'no');
- fb('fb_w',cls,'✔ '+mark+'/٧ — الطول: '+len+'/٢ · الأفكار: '+ideas+'/٣ · الجمل: '+struct+'/٢ ('+w+' كلمة)',it.why,it.model);
+ return {full:7, mark:mark, cls:mark>=6?'ok':(mark>=3?'part':'no'),
+   head:'✔ '+mark+'/٧ — الطول: '+len+'/٢ · الأفكار: '+ideas+'/٣ · الجمل: '+struct+'/٢ ('+w+' كلمة)', why:it.why, model:it.model};
+}
+function confirmWritten(m,qid){
+ var ta=$('ta_'+qid); if(!ta||ta.readOnly)return;
+ if(!ta.value.trim()){
+  var lh=$('lh_'+qid); lh.className='lockhint warn'; lh.textContent='اكتب إجابتك الأول وبعدين اضغط تأكيد الإجابة.';
+  ta.focus(); return;
+ }
+ var r=(qid==='w')?calcWriting(m):calcOpen(m,+qid.slice(1));
+ addMark(qid,r.full,r.mark);
+ fb('fb_'+qid,r.cls,r.head,r.why,null);
+ lockBox(qid,true);
+ storePut(qid,{t:ta.value,m:r.mark});
+}
+function lockBox(qid,withMark){
+ var ta=$('ta_'+qid); if(!ta)return;
+ ta.readOnly=true; ta.classList.add('locked'); ta.setAttribute('aria-readonly','true');
+ var cb=document.querySelector('[data-confirm="'+qid+'"]');
+ if(cb){ cb.disabled=true; cb.textContent='الإجابة متأكدة ✔'; }
+ var mb=$('mb_'+qid); if(mb){ mb.disabled=false; mb.innerHTML='شوف الموديل إجابة'; }
+ var lh=$('lh_'+qid); if(lh){ lh.className='lockhint'; lh.textContent=''; lh.style.display='none'; }
+ var lb=$('lb_'+qid); if(lb)lb.className='lockbadge on';
+}
+function showModel(m,qid){
+ var it=(qid==='w')?m.writing:m.read.open[+qid.slice(1)];
+ var box=$('mx_'+qid); if(!box||!it)return;
+ box.className='modelbox on';
+ box.innerHTML='<b>Model answer:</b> <span class="en">'+esc(it.model)+'</span>';
+}
+function restoreWritten(m){
+ var saved=storeAll();
+ Object.keys(saved).forEach(function(qid){
+  var rec=saved[qid]; if(!rec)return;
+  var ta=$('ta_'+qid); if(!ta)return;
+  ta.value=rec.t||'';
+  var r=(qid==='w')?calcWriting(m):calcOpen(m,+qid.slice(1));
+  addMark(qid,r.full,rec.m||0);
+  fb('fb_'+qid,r.cls,(rec.m>0?'✔ ':'✘ ')+fmt(rec.m||0)+'/'+fmt(r.full)+(rec.m>0?'':' — راجع الموديل إجابة'),r.why,null);
+  lockBox(qid,true);
+ });
 }
 
 /* ================= finish ================= */
