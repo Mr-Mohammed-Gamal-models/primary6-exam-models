@@ -260,20 +260,22 @@ function norm(s){
 }
 function sameSentence(a,b){ return norm(a)===norm(b) }
 
-/* punctuation scoring: three checks */
+/* sentence scoring: compare the words only.
+   Ignore case, ignore punctuation inside the sentence (commas etc.),
+   collapse extra spaces, and a missing final full stop is fine.
+   Anything that changes the words or their order is still wrong. */
 function punctScore(given,model){
  var g=String(given||'').trim(), m=String(model||'').trim();
  if(!g)return {marks:0,note:'مفيش إجابة'};
- var mend=(m.match(/[.?!]$/)||[''])[0], gend=(g.match(/[.?!]$/)||[''])[0];
- var stripEnd=function(x){return x.replace(/[.?!]+$/,'').trim()};
- var gBody=stripEnd(g), mBody=stripEnd(m);
- var checks=0, miss=[];
- if(gend===mend)checks++; else miss.push('علامة النهاية ('+mend+')');
- if(gBody.toLowerCase()===mBody.toLowerCase())checks++; else miss.push('الكلمات والفواصل');
- if(gBody===mBody)checks++; else miss.push('الحروف الكبيرة');
- if(checks===3)return {marks:2,note:'كل حاجة صح'};
- if(checks===2)return {marks:1,note:'ناقص: '+miss.join(' و')};
- return {marks:0,note:'ناقص: '+miss.join(' و')};
+ var gw=words(g), mw=words(m);
+ if(!mw.length)return {marks:2,note:'كل حاجة صح'};
+ if(gw.join(' ')===mw.join(' '))return {marks:2,note:'كل حاجة صح'};
+ if(gw.slice().sort().join(' ')===mw.slice().sort().join(' '))
+   return {marks:1,note:'الترتيب مش زي الإجابة النموذجية'};
+ var missing=mw.filter(function(w){return gw.indexOf(w)<0});
+ if(missing.length)
+   return {marks:0,note:'الكلمات مش زي الإجابة النموذجية — ناقص: '+missing.slice(0,4).join(', ')};
+ return {marks:0,note:'الكلمات مش زي الإجابة النموذجية'};
 }
 
 /* ================= marks ================= */
