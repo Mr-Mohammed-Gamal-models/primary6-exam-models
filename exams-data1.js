@@ -121,7 +121,7 @@ window.EXAMS.push(
  gap:{
   words:["plateau","cable car","crowding","sustainable","desert"],
   text:"Al Galala City is a modern smart city in Egypt built high on a ___1___ near Ain Sokhna. The government built it to reduce ___2___ in older cities. Visitors love riding the famous ___3___ that moves from the mountain to the Red Sea. With its university, hotels, and clean air, Al Galala is a great model for ___4___ cities.",
-  ans:["plateau","crowding","sustainable","cable car"],
+  ans:["plateau","crowding","cable car","sustainable"],
   why:["العجلة (plateau) هي الهضبة المرتفعة.","المدينة اتبنت عشان تقلل الزحمة (crowding).","التليفريك = cable car.","مدن مستدامة = sustainable cities."]
  },
  read:{
