@@ -1,0 +1,42 @@
+/* مراجعة ليلة الامتحان - الأقسام 2 إلى 8 */
+window.NIGHT = window.NIGHT || {sections:[]};
+window.NIGHT.sections.push(
+{id:"gaps1", num:"3", name:"Read and complete the text", ar:"اقرأ وأكمل النص بالكلمات", type:"gap", items:[
+ {box:["souvenirs","sites","juice","designs"],
+  text:"My name is Amir. I usually visit ancient ___1___ with my friends. I sometimes go there with my family. My father likes to walk through the old streets. There are many beautiful doors and buildings with Arabic ___2___ . I sometimes buy some ___3___ . I take photos of the places we visit.",
+  ans:["sites","designs","souvenirs"], why:["الأماكن الأثرية = sites.","التصميمات العربية = designs.","الهدايا = souvenirs. (juice كلمة زايدة)"]},
+ {box:["snorkel","marine","reefs","amazing","protect"],
+  text:"Ras Mohamed is a famous national park. It is known for its beautiful coral ___1___ , colorful fish and blue sea water. People from all over the world visit it to swim, ___2___ and dive. The nature in Ras Mohamed is ___3___ . The park is home to many animals. Also, visitors learn about ___4___ life in the park.",
+  ans:["reefs","snorkel","amazing","marine"], why:["الشعاب المرجانية = coral reefs.","الغطس = snorkel.","الطبيعة مذهلة = amazing.","الحياة البحرية = marine life. (protect زايدة)"]},
+ {box:["animals","carries","birds","desert","flows"],
+  text:"A river is a source of life. It ___1___ fresh water to people and ___2___ through the land, bringing life to the country. Many different kinds of ___3___ live in its water, and beautiful ___4___ live near it.",
+  ans:["carries","flows","animals","birds"], why:["بتحمل المية = carries.","بتجري = flows.","أنواع الحيوانات = animals.","الطيور = birds. (desert زايدة)"]},
+ {box:["Valley","trip","sand","history","skeletons"],
+  text:"After lunch, we took another short ___1___ into the desert - to a place called Wadi El-Hitan, or ___2___ of the Whales. This place was covered by sea. Scientists found the ___3___ of ancient whales there. We saw real whale bones in the ___4___ and even a fossil museum!",
+  ans:["trip","Valley","skeletons","sand"], why:["رحلة قصيرة = trip.","وادي الحيتان = Valley of the Whales.","الهياكل العظمية = skeletons.","في الرمل = sand. (history زايدة)"]},
+ {box:["community","emergency","research","important","mechanic"],
+  text:"Omar lives in a big ___1___ . He is doing ___2___ about jobs that help people. A paramedic helps in an ___3___ . Every job is ___4___ .",
+  ans:["community","research","emergency","important"], why:["مجتمع كبير = community.","بحث = research.","حالة طارئة = emergency.","كل وظيفة مهمة = important. (mechanic زايدة)"]},
+ {box:["United States","research","Egypt","Ain Shams","Egyptian"],
+  text:"Dr. Mostafa El-Sayed is a famous ___1___ scientist. He was born in ___2___ in 1933. He studied at ___3___ University in Cairo. Later, he went to the ___4___ to continue his scientific research.",
+  ans:["Egyptian","Egypt","Ain Shams","United States"], why:["عالم مصري = Egyptian.","اتولد في مصر = Egypt.","جامعة عين شمس = Ain Shams.","سافر أمريكا = United States. (research زايدة)"]},
+ {box:["him","chemistry","tiny","idea","discoveries"],
+  text:"Dr. El-Sayed became an expert in ___1___ and nanoscience. Nanoscience is the study of very ___2___ things. One of his important ___3___ is called ElSayed's Rule. It is a scientific ___4___ named after him.",
+  ans:["chemistry","tiny","discoveries","idea"], why:["الكيمياء = chemistry.","أشياء صغيرة جدًا = tiny.","اكتشافاته = discoveries.","فكرة علمية = idea. (him زايدة)"]},
+ {box:["use","pollute","panels","energy","nature"],
+  text:"Energy is something we all need every day. In Egypt, we use electricity, gas, and solar power. But ___1___ is not endless, so we must use it wisely. Some energy comes from ___2___ , like solar and wind, which are clean and don't ___3___ . Egypt has lots of sunshine, so using more solar ___4___ saves money and helps the planet.",
+  ans:["energy","nature","pollute","panels"], why:["الطاقة = energy.","من الطبيعة = nature.","مش بتلوث = pollute.","الألواح الشمسية = panels. (use زايدة)"]},
+ {box:["grow","water","floods","electricity","Dam"],
+  text:"The High Dam helps people in many ways. Farmers use the ___1___ for irrigation, so they can ___2___ vegetables, fruits, and grains all year. The dam also sends ___3___ to homes, schools, hospitals, and factories across Egypt. It protects cities from dangerous ___4___ , and it makes sure people have water even when the river is low.",
+  ans:["water","grow","electricity","floods"], why:["المية للري = water.","يزرعوا = grow.","الكهرباء = electricity.","الفيضانات = floods. (Dam زايدة)"]},
+ {box:["sustainable","moving","overcrowded","center","cable cars"],
+  text:"Al Galala is a new city near the Red Sea. It helps people move away from big and ___1___ cities. There are comfortable hotels and clean beaches for visitors. From the ___2___ , people can see a great view of the sea and mountains. The city is also a center for education and learning. Many families are ___3___ to Al Galala to enjoy a better life. It is part of Egypt's plan to build ___4___ cities for the future.",
+  ans:["overcrowded","cable cars","moving","sustainable"], why:["المدن المزدحمة جدًا = overcrowded.","التليفريك = cable cars.","بينتقلوا = moving.","مدن مستدامة = sustainable. (center مكتوبة في النص)"]},
+ {box:["feed","fighting","sons","hard","crops"],
+  text:"A long time ago, in a small village along the Nile River, there lived an old man with his three ___1___ . The old man was a farmer who worked hard growing ___2___ on his land. The farm was big and gave them plenty of food, but the three sons were always ___3___ . They argued about who would water the crops, ___4___ the animals, and who worked the hardest.",
+  ans:["sons","crops","fighting","feed"], why:["التلات ولاد = sons.","المحاصيل = crops.","بيتخانقوا = fighting.","يطعموا الحيوانات = feed. (hard مكتوبة في النص)"]},
+ {box:["explore","brochure","temples","oldest","lives"],
+  text:"Egypt is one of the ___1___ countries in the world. It has pyramids, ancient ___2___ , strong pharaohs, and amazing stories from history. Each year, tourists from many countries come to ___3___ the wonders of this unusual land. In Egypt, history ___4___ in every corner.",
+  ans:["oldest","temples","explore","lives"], why:["أقدم البلاد = oldest.","المعابد = temples.","يستكشفوا = explore.","التاريخ بيعيش = lives. (brochure زايدة)"]}
+]}
+);
