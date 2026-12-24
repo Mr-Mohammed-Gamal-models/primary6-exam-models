@@ -28,7 +28,8 @@ a{color:var(--purple-d)}
 
 /* hero */
 .hero{background:linear-gradient(160deg,#fff 0%,#faf5ff 100%);border:3px solid var(--purple-mid);border-radius:24px;padding:16px 14px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
-.hero .badge{width:52px;height:52px;border-radius:16px;margin:0 auto 6px;background:linear-gradient(150deg,var(--purple),#a855f7);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 0 var(--purple-d)}
+.hero .badge{width:52px;height:52px;border-radius:16px;margin:0 auto 6px;background:linear-gradient(150deg,var(--purple),#a855f7);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--purple-d)}
+.hero .badge svg{width:28px;height:28px;fill:currentColor}
 .hero h1{font-family:"Playfair Display",serif;font-size:28px;margin:4px 0 0;line-height:1.1}
 .hero .sub{font-size:14px;color:var(--ink-soft);margin:6px 0 0}
 .hero .count{display:inline-block;margin-top:8px;background:var(--purple-l);color:var(--purple-d);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
@@ -166,7 +167,7 @@ input.line{width:100%;border:2px solid var(--line);border-radius:12px;padding:9p
 <div class="wrap">
 <div class="bar"><span class="mn">مراجعة ليلة الامتحان</span><span class="clock" id="prog">0 / 0</span></div>
 <div class="hero">
-  <div class="badge">🌙</div>
+  <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 2A9.9 9.9 0 1 0 22 14.2 7.8 7.8 0 0 1 12.6 2Z"/><path d="M18.6 3.1l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5.5-1.4Z"/></svg></div>
   <h1>مراجعة ليلة الامتحان</h1>
   <div class="sub">الصف السادس الابتدائي - اللغة الإنجليزية - الترم الأول</div>
   <div class="count" id="cnt"></div>
@@ -240,7 +241,7 @@ function itemHTML(sec,it,idx){
       var qid=id+'-o'+oi; TOTAL++; ITEMS.push({qid:qid,kind:'open',sec:sec.ar||sec.name,keys:o.keys,model:o.model});
       h+='<div class="q" style="border-top:1px dashed var(--line)"><div class="qh"><span class="qn">'+'abcde'[oi]+'</span><div class="qtext"><span class="en">'+esc(o.q)+'</span></div></div>';
       h+='<div class="ansbox"><label class="anslbl">اكتب إجابتك هنا:</label><textarea class="ans" id="ta-'+qid+'" placeholder="Write your answer in English..."></textarea>';
-      h+='<div class="ansrow"><button class="btn sm gray" data-lock="'+qid+'">تأكيد الإجابة</button><button class="btn sm" data-show="'+qid+'" disabled>شوف الإجابة 🔒</button><span class="lockbadge" id="lb-'+qid+'">✅ تم تأكيد إجابتك</span></div>';
+      h+='<div class="ansrow"><button class="btn sm gray" data-lock="'+qid+'">تأكيد الإجابة</button><button class="btn sm" data-show="'+qid+'" disabled>شوف الإجابة</button><span class="lockbadge" id="lb-'+qid+'">تم تأكيد إجابتك</span></div>';
       h+='<div class="lockhint" id="lh-'+qid+'">اكتب إجابتك الأول، وبعدها تقدر تشوف الإجابة.</div></div>';
       h+='<div class="modelbox" id="mb-'+qid+'"></div><div class="fb" id="fb-'+qid+'"></div></div>';
     });
@@ -264,7 +265,7 @@ function itemHTML(sec,it,idx){
     var qid=id; TOTAL++; ITEMS.push({qid:qid,kind:'writing',sec:sec.ar||sec.name,keys:it.keys,model:it.model});
     h+='<div class="q" id="q-'+id+'"><div class="qh"><span class="qn">'+n+'</span><div class="qtext"><b class="en">'+esc(it.title)+'</b>'+(it.hints?'<div class="sumline en" style="text-align:left">'+esc(it.hints)+'</div>':'')+'</div></div>';
     h+='<div class="ansbox"><label class="anslbl">اكتب إجابتك هنا:</label><textarea class="ans" id="ta-'+qid+'" placeholder="Write about sixty words..."></textarea>';
-    h+='<div class="ansrow"><button class="btn sm gray" data-lock="'+qid+'">تأكيد الإجابة</button><button class="btn sm" data-show="'+qid+'" disabled>شوف الإجابة 🔒</button><span class="lockbadge" id="lb-'+qid+'">✅ تم تأكيد إجابتك</span></div>';
+    h+='<div class="ansrow"><button class="btn sm gray" data-lock="'+qid+'">تأكيد الإجابة</button><button class="btn sm" data-show="'+qid+'" disabled>شوف الإجابة</button><span class="lockbadge" id="lb-'+qid+'">تم تأكيد إجابتك</span></div>';
     h+='<div class="lockhint" id="lh-'+qid+'">اكتب إجابتك الأول، وبعدها تقدر تشوف الإجابة.</div></div>';
     h+='<div class="modelbox" id="mb-'+qid+'"></div><div class="fb" id="fb-'+qid+'"></div></div>';
   }
@@ -283,7 +284,7 @@ document.addEventListener('click',function(e){
     var ok=(k===it.a);
     var box=$('fb-'+qid);
     setMark(qid,ok?1:0,null,'');
-    fb(box,ok?'ok':'no',ok?'✅ صح':'❌ غلط','الإجابة الصح: <b class="en">'+esc(it.o[it.a])+'</b>'+(it.why?'<div class="why">ليه؟ '+esc(it.why)+'</div>':''));
+    fb(box,ok?'ok':'no',ok?'صح':'غلط','الإجابة الصح: <b class="en">'+esc(it.o[it.a])+'</b>'+(it.why?'<div class="why">ليه؟ '+esc(it.why)+'</div>':''));
     saved[qid]=k; save();
   }
   var lk=e.target.closest('[data-lock]');
@@ -315,7 +316,7 @@ function checkLine(inp){
   inp.className='line '+(ok?'ok':'no');
   inp.style.borderColor=ok?'#16a34a':'#dc2626'; inp.style.background=ok?'#eafaf0':'#fdecec';
   setMark(qid,ok?1:0,null,'');
-  fb($('fb-'+qid),ok?'ok':'no',ok?'✅ صح':'❌ غلط','الإجابة الصح: <b class="en">'+esc(it.a)+'</b>'+(it.why?'<div class="why">'+esc(it.why)+'</div>':''));
+  fb($('fb-'+qid),ok?'ok':'no',ok?'صح':'غلط','الإجابة الصح: <b class="en">'+esc(it.a)+'</b>'+(it.why?'<div class="why">'+esc(it.why)+'</div>':''));
   saved[qid]=v; save();
 }
 function checkGapIn(inp){
@@ -324,7 +325,7 @@ function checkGapIn(inp){
   var ok=stripEnd(it.a)===stripEnd(v);
   inp.className='gapin '+(ok?'ok':'no');
   setMark(pid,ok?1:0,null,'');
-  fb($('fb-'+qid),ok?'ok':'no',ok?'✅ صح':'❌ غلط','الإجابة الصح: <b class="en">'+esc(it.a)+'</b>');
+  fb($('fb-'+qid),ok?'ok':'no',ok?'صح':'غلط','الإجابة الصح: <b class="en">'+esc(it.a)+'</b>');
   saved[pid]=v; save();
 }
 function lockAnswer(qid){
@@ -337,7 +338,7 @@ function lockAnswer(qid){
   saved['lock-'+qid]=1; saved[qid]=ta.value; save();
   var it=ITEMS.filter(function(x){return x.qid===qid})[0];
   if(it){ var sc=coverage(ta.value,it.keys); var mark=(it.kind==='writing')?(sc>=0.5?1:0):(sc>=0.6?1:0); setMark(qid,mark,null,'');
-    fb($('fb-'+qid),mark?'ok':'part',mark?'✅ إجابتك فيها النقاط المطلوبة':'⚠️ إجابتك ناقصة شوية','راجع الإجابة النموذجية تحت.'); }
+    fb($('fb-'+qid),mark?'ok':'part',mark?'إجابتك فيها النقاط المطلوبة':'إجابتك ناقصة شوية','راجع الإجابة النموذجية تحت.'); }
 }
 function showAnswer(qid){
   var it=ITEMS.filter(function(x){return x.qid===qid})[0]; if(!it)return;
@@ -346,7 +347,7 @@ function showAnswer(qid){
 $('finishBtn').addEventListener('click',function(){
   var s=0; Object.keys(GOT).forEach(function(k){s+=GOT[k]});
   var pct=TOTAL?Math.round(s/TOTAL*100):0;
-  var msg = pct>=90?'ممتاز جدًا! 🌟':pct>=75?'شغل حلو جدًا 👏':pct>=60?'كويس، كمّل مراجعة 💪':'لسه محتاج مراجعة، متزعلش ❤️';
+  var msg = pct>=90?'ممتاز جدًا!':pct>=75?'شغل حلو جدًا':pct>=60?'كويس، كمّل مراجعة':'لسه محتاج مراجعة، متزعلش';
   var wrong=ITEMS.filter(function(x){return GOT[x.qid]===0});
   var h='<div class="scorecard"><div class="sub">نتيجتك في المراجعة</div><div class="big">'+s+' / '+TOTAL+'</div><div class="sub">'+pct+'%</div><div class="msg">'+msg+'</div>';
   if(wrong.length){ h+='<div class="wrongs"><b>الأجزاء اللي محتاجة مراجعة ('+wrong.length+'):</b><ul>'; wrong.slice(0,40).forEach(function(w){ h+='<li>'+esc(w.sec)+' - سؤال '+(w.qid.split('-')[1]||'')+'</li>'; }); h+='</ul></div>'; }
@@ -359,7 +360,7 @@ $('finishBtn').addEventListener('click',function(){
   ITEMS.forEach(function(it){
     if(!saved.hasOwnProperty(it.qid))return;
     var v=saved[it.qid];
-    if(it.kind==='mcq'){ var opt=document.querySelector('.opt[data-q="'+it.qid+'"][data-k="'+v+'"]'); if(opt){ var g=document.querySelectorAll('.opt[data-q="'+it.qid+'"]'); g.forEach(function(x){var gk=parseInt(x.getAttribute('data-k'),10); if(gk===it.a)x.classList.add('ok'); else if(gk===v)x.classList.add('no'); else x.classList.add('dim');}); var ok=(v===it.a); setMark(it.qid,ok?1:0,null,''); fb($('fb-'+it.qid),ok?'ok':'no',ok?'✅ صح':'❌ غلط',''); } }
+    if(it.kind==='mcq'){ var opt=document.querySelector('.opt[data-q="'+it.qid+'"][data-k="'+v+'"]'); if(opt){ var g=document.querySelectorAll('.opt[data-q="'+it.qid+'"]'); g.forEach(function(x){var gk=parseInt(x.getAttribute('data-k'),10); if(gk===it.a)x.classList.add('ok'); else if(gk===v)x.classList.add('no'); else x.classList.add('dim');}); var ok=(v===it.a); setMark(it.qid,ok?1:0,null,''); fb($('fb-'+it.qid),ok?'ok':'no',ok?'صح':'غلط',''); } }
     else if(it.kind==='gap'){ var pid=it.qid, base=pid.split('-b')[0], bi=pid.split('-b')[1]; var inp=$('in-'+base+'-'+bi); if(inp){ inp.value=v; inp.className='gapin '+(stripEnd(it.a)===stripEnd(v)?'ok':'no'); setMark(pid,stripEnd(it.a)===stripEnd(v)?1:0,null,''); } }
     else if(it.kind==='order'||it.kind==='verb'||it.kind==='punct'){ var inp=$('in-'+it.qid); if(inp){ inp.value=v; checkLine(inp); } }
     else if(it.kind==='open'||it.kind==='writing'){ var ta=$('ta-'+it.qid); if(ta){ ta.value=v; if(saved['lock-'+it.qid]){ ta.classList.add('locked'); ta.readOnly=true; var lb=$('lb-'+it.qid); if(lb)lb.className='lockbadge on'; var b=document.querySelector('[data-show="'+it.qid+'"]'); if(b){b.disabled=false;b.textContent='شوف الإجابة';} var lk2=document.querySelector('[data-lock="'+it.qid+'"]'); if(lk2)lk2.disabled=true; var sc=coverage(v,it.keys); setMark(it.qid,(it.kind==='writing'?(sc>=0.5?1:0):(sc>=0.6?1:0)),null,''); } } }

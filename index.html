@@ -53,7 +53,7 @@ body{
 .badge{
   width:56px; height:56px; border-radius:18px; margin:0 auto 8px;
   background:linear-gradient(150deg,var(--purple),#a855f7);
-  color:#fff; display:grid; place-items:center; font-size:28px;
+  color:#fff; display:grid; place-items:center;
   box-shadow:0 4px 0 var(--purple-d); position:relative;
 }
 .hero h1{
@@ -82,10 +82,15 @@ a.card{
 a.card:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(91,33,182,.12)}
 a.card .ico{
   width:62px; height:62px; border-radius:20px; display:grid; place-items:center;
-  font-size:32px; margin-bottom:10px;
+  margin-bottom:10px;
 }
+.badge svg{width:30px;height:30px;fill:currentColor}
+a.card .ico svg{width:32px;height:32px;fill:currentColor}
 a.exams .ico{background:#ffe4f0; box-shadow:0 4px 0 #ffc9df}
 a.revision .ico{background:var(--purple-l); box-shadow:0 4px 0 var(--purple-mid)}
+a.night .ico{background:#d8f4f7; box-shadow:0 4px 0 #a6e5ea; color:#0e7f89}
+a.exams .ico{color:#d6337a}
+a.revision .ico{color:var(--purple-d)}
 a.card h2{margin:0; font-size:23px; letter-spacing:.2px}
 a.exams h2{color:var(--pink-d)}
 a.revision h2{color:var(--purple-d)}
@@ -114,7 +119,7 @@ a.night .go{background:#0e9aa7; box-shadow:0 4px 0 #0a7681}
 <div class="wrap">
 
   <div class="hero">
-    <div class="badge">🎓</div>
+    <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 1 8.2l11 5.2 9-4.2v5.6h2V8.2L12 3Z"/><path d="M5 12.9V16c0 1.7 3.1 3.1 7 3.1s7-1.4 7-3.1v-3.1l-7 3.3-7-3.3Z"/></svg></div>
     <h1>Primary 6 <span>English</span></h1>
     <p class="name">Mr. Mohammed Gamal</p>
     <p class="sub">First Term · 2027</p>
@@ -125,14 +130,14 @@ a.night .go{background:#0e9aa7; box-shadow:0 4px 0 #0a7681}
   <div class="choices">
 
     <a class="card exams" href="exams.html">
-      <div class="ico">📝</div>
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 2.5h9L19.5 8v13.5h-15V2.5Zm8 1.9V9h4.6l-4.6-4.6ZM7 11.5h9v1.6H7v-1.6Zm0 3.2h9v1.6H7v-1.6Zm0 3.2h6v1.6H7v-1.6Z"/></svg></div>
       <h2>Exams</h2>
       <p>15 full exam models. Do a whole paper, get every question marked and see your marks at the end.</p>
       <span class="go">Start an exam →</span>
     </a>
 
     <a class="card revision" href="revision.html">
-      <div class="ico">📚</div>
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h5.6c1.5 0 2.7 1.2 2.7 2.7V21c-.6-.9-1.6-1.4-2.7-1.4H3V4Zm18 0h-5.6c-1.5 0-2.7 1.2-2.7 2.7V21c.6-.9 1.6-1.4 2.7-1.4H21V4Z"/></svg></div>
       <h2>Revision</h2>
       <p>6 units, quick quizzes, listening, writing and a certificate with your name.</p>
       <span class="go">Start revising →</span>
@@ -140,14 +145,14 @@ a.night .go{background:#0e9aa7; box-shadow:0 4px 0 #0a7681}
 
 
     <a class="card night" href="night.html">
-      <div class="ico">🌙</div>
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 2A9.9 9.9 0 1 0 22 14.2 7.8 7.8 0 0 1 12.6 2Z"/><path d="M18.6 3.1l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5.5-1.4Z"/></svg></div>
       <h2>Exam-night revision</h2>
       <p>مراجعة ليلة الامتحان: اختيار من متعدد، تدريب شامل، قراءة، أفعال، ترتيب كلمات، ترقيم وكتابة - وكل سؤال بيتصحح لوحده.</p>
       <span class="go">ابدأ المراجعة →</span>
     </a>
   </div>
 
-  <p class="foot">Made for my students 💜 <b>Good luck!</b></p>
+  <p class="foot">Made for my students <b>Good luck!</b></p>
 
 </div>
 </body>
