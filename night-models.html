@@ -76,6 +76,8 @@ a.mcard .star{font-size:20px}
 .opt.ok{border-color:var(--green);background:#eafaf0}
 .opt.no{border-color:var(--red);background:#fdecec}
 .opt.dim{opacity:.55}
+.opt.lock{cursor:default}
+.tf button.lock{cursor:default}
 .tf{display:flex;gap:8px;margin-top:8px}
 .tf button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .tf button.ok{border-color:var(--green);background:#eafaf0;color:#0f7a37}
@@ -335,6 +337,57 @@ function paint(){
 
 function secHTML(title, marks){return '<div class="sec"><h3>'+title+'<small>'+marks+'</small></h3>'}
 
+/* ===== locked choices: first pick counts, and it stays locked ===== */
+function lockGroup(box,cls){
+ box.dataset.locked='1';
+ Array.prototype.forEach.call(box.children,function(x){ x.className=x.className+' lock' });
+}
+function pickTF(b,m,quiet){
+ var box=b.parentNode; if(box.dataset.locked==='1')return;
+ var i=+b.dataset.i, v=b.dataset.v, it=m.listen[i];
+ Array.prototype.forEach.call(box.children,function(x){x.className=''});
+ var ok=(v===it.a); b.className=ok?'ok':'no';
+ if(!ok){ Array.prototype.forEach.call(box.children,function(x){ if(x.dataset.v===it.a)x.className='ok' }) }
+ addMark('l'+i, M.listen, ok?M.listen:0);
+ fb('fb_l'+i, ok?'ok':'no', (ok?'✔ ':'✘ ')+'الإجابة الصح: '+it.a, it.why, null);
+ lockGroup(box);
+ if(!quiet) storePut('l'+i,{pick:v,mark:ok?M.listen:0});
+}
+function restoreTF(m){
+ var saved=storeAll();
+ Object.keys(saved).forEach(function(k){
+  if(!/^l\d+$/.test(k))return;
+  var rec=saved[k]; if(!rec)return;
+  var b=document.querySelector('.tf button[data-i="'+k.slice(1)+'"][data-v="'+rec.pick+'"]');
+  if(b) pickTF(b,m,true);
+ });
+}
+function pickOpt(b,m,quiet){
+ var box=b.parentNode; if(box.dataset.locked==='1')return;
+ var isR=b.dataset.rmcq!==undefined;
+ var i=+(isR?b.dataset.rmcq:b.dataset.mcq), j=+b.dataset.o;
+ var it=isR?m.read.mcq[i]:m.mcq[i];
+ var ok=(j===it.a);
+ Array.prototype.forEach.call(box.children,function(x){x.className='opt dim'});
+ b.className='opt '+(ok?'ok':'no');
+ if(!ok){ Array.prototype.forEach.call(box.children,function(x){ if(+x.dataset.o===it.a)x.className='opt ok' }) }
+ var mk=isR?M.readmcq:M.mcq;
+ addMark((isR?'rm':'m')+i, mk, ok?mk:0);
+ fb('fb_'+(isR?'rm':'m')+i, ok?'ok':'no', (ok?'✔ ':'✘ ')+'الإجابة الصح: '+'abcd'.charAt(it.a), it.why, null);
+ lockGroup(box);
+ if(!quiet) storePut((isR?'rm':'m')+i,{pick:j,mark:ok?mk:0});
+}
+function restorePicks(m){
+ var saved=storeAll();
+ Object.keys(saved).forEach(function(qid){
+  if(!/^(rm|m)\d+$/.test(qid))return;
+  var rec=saved[qid]; if(!rec)return;
+  var isR=qid.charAt(0)==='r', i=+qid.replace(/^(rm|m)/,'');
+  var b=document.querySelector((isR?'.opt[data-rmcq="'+i+'"]':'.opt[data-mcq="'+i+'"]')+'[data-o="'+rec.pick+'"]');
+  if(b) pickOpt(b,m,true);
+ });
+}
+
 function render(m){
  var h='';
  /* ---- A. Listening ---- */
@@ -438,32 +491,15 @@ function bind(m){
 
  /* listening */
  Array.prototype.forEach.call(document.querySelectorAll('.tf button'),function(b){
-  b.onclick=function(){
-   var i=+b.dataset.i, v=b.dataset.v, it=m.listen[i];
-   Array.prototype.forEach.call(b.parentNode.children,function(x){x.className=''});
-   var ok=(v===it.a); b.className=ok?'ok':'no';
-   if(!ok){ Array.prototype.forEach.call(b.parentNode.children,function(x){ if(x.dataset.v===it.a)x.className='ok' }) }
-   addMark('l'+i, M.listen, ok?M.listen:0);
-   fb('fb_l'+i, ok?'ok':'no', (ok?'✔ ':'✘ ')+'الإجابة الصح: '+it.a, it.why, null);
-  };
+  b.onclick=function(){ pickTF(b,m) };
  });
+ restoreTF(m);
 
  /* choose */
  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
-  b.onclick=function(){
-   var isR=b.dataset.rmcq!==undefined;
-   var i=+(isR?b.dataset.rmcq:b.dataset.mcq), j=+b.dataset.o;
-   var it=isR?m.read.mcq[i]:m.mcq[i];
-   var box=b.parentNode;
-   Array.prototype.forEach.call(box.children,function(x){x.className='opt'});
-   var ok=(j===it.a);
-   b.className='opt '+(ok?'ok':'no');
-   if(!ok){ Array.prototype.forEach.call(box.children,function(x){ if(+x.dataset.o===it.a)x.className='opt ok' }) }
-   var mk=isR?M.readmcq:M.mcq;
-   addMark((isR?'rm':'m')+i, mk, ok?mk:0);
-   fb('fb_'+(isR?'rm':'m')+i, ok?'ok':'no', (ok?'✔ ':'✘ ')+'الإجابة الصح: '+'abcd'.charAt(it.a), it.why, null);
-  };
+  b.onclick=function(){ pickOpt(b,m) };
  });
+ restorePicks(m);
 
  /* gap fill */
  var gHtml='', parts=m.gap.text.split(/___\d___/);
