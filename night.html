@@ -173,6 +173,7 @@ input.line{width:100%;border:2px solid var(--line);border-radius:12px;padding:9p
   <div class="count" id="cnt"></div>
 </div>
 <div class="nav" id="nav"></div>
+<div class="sec" id="models"><h3>اختبارات كاملة<small>١٠ نماذج &middot; ٣٠ درجة &middot; ساعة ونص</small></h3><div class="note" style="text-align:right">دي نماذج امتحانات كاملة زي امتحان الآخر: نفس الدرجة والوقت، وتصحيح تلقائي وشهادة في الآخر.</div><div class="mgrid" style="margin-top:8px"><a class="mcard" href="night-models.html#m1"><b>نموذج ١</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m2"><b>نموذج ٢</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m3"><b>نموذج ٣</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m4"><b>نموذج ٤</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m5"><b>نموذج ٥</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m6"><b>نموذج ٦</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m7"><b>نموذج ٧</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m8"><b>نموذج ٨</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m9"><b>نموذج ٩</b><span>٣٠ درجة &middot; ساعة ونص</span></a><a class="mcard" href="night-models.html#m10"><b>نموذج ٠</b><span>٣٠ درجة &middot; ساعة ونص</span></a></div></div>
 <div id="secs"></div>
 <div class="sendbox" style="text-align:center">
   <button class="btn" id="finishBtn">شوف نتيجتي</button>
@@ -213,6 +214,7 @@ SECS.forEach(function(sec){
   body.appendChild(wrap);
   nav.innerHTML+='<a href="#sec-'+sec.id+'">'+esc(sec.ar||sec.name)+'</a>';
 });
+nav.innerHTML='<a href="#models">اختبارات كاملة</a>'+nav.innerHTML;
 
 function itemHTML(sec,it,idx){
   var n=idx+1, id=sec.id+'-'+n, h='';

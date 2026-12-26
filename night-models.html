@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#7c3aed">
+<title>اختبارات ليلة الامتحان - الصف السادس | Mr. Mohammed Gamal</title>
+<meta name="description" content="10 نماذج امتحانات كاملة - مراجعة ليلة الامتحان - الصف السادس الابتدائي - مع تصحيح تلقائي وشرح لكل سؤال. Mr. Mohammed Gamal">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --purple:#7c3aed; --purple-d:#5b21b6; --purple-l:#f3e8ff; --purple-mid:#d8b4fe;
+ --pink:#ff6b9d; --pink-d:#d6337a; --green:#16a34a; --red:#dc2626;
+ --cream:#fff7fb; --ink:#2a1b3d; --ink-soft:#5b4a6f; --card:#fff; --line:#e9d5ff;
+ --sun:#ffb703; --shadow:0 6px 0 rgba(91,33,182,.10), 0 10px 24px rgba(42,27,61,.08);
+ --a:#0e9aa7; --a2:#3b4fd8; --gold:#C9A227;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 12% 4%,#f3e8ff 0 36%,transparent 36.5%),radial-gradient(circle at 95% 2%,#ffe4f0 0 22%,transparent 22.5%),radial-gradient(circle at 88% 96%,#ede9fe 0 26%,transparent 26.5%),var(--cream);
+ background-attachment:fixed;line-height:1.55;min-height:100vh}
+.wrap{max-width:660px;margin:0 auto;padding:14px 12px 40px}
+.en{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;direction:ltr;text-align:left;unicode-bidi:isolate}
+a{color:var(--purple-d)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#fff 0%,#faf5ff 100%);border:3px solid var(--purple-mid);border-radius:24px;padding:16px 14px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+.hero .badge{width:52px;height:52px;border-radius:16px;margin:0 auto 6px;background:linear-gradient(150deg,var(--purple),#a855f7);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 0 var(--purple-d)}
+.hero h1{font-family:"Playfair Display",serif;font-size:28px;margin:4px 0 0;line-height:1.1}
+.hero .sub{font-size:14px;color:var(--ink-soft);margin:6px 0 0}
+.hero .count{display:inline-block;margin-top:8px;background:var(--purple-l);color:var(--purple-d);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+
+/* grid */
+.note{font-size:14px;color:var(--ink-soft);margin:14px 2px 8px;text-align:center}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+a.mcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);text-align:center}
+a.mcard:active{transform:translateY(2px)}
+a.mcard b{display:block;font-size:18px;color:var(--purple-d);margin-bottom:4px}
+a.mcard span{display:block;font-size:12.5px;color:var(--ink-soft)}
+a.mcard .star{font-size:20px}
+
+/* exam */
+#exam{display:none}
+.bar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(150deg,var(--purple),#a855f7);color:#fff;border-radius:0 0 18px 18px;padding:10px 12px;box-shadow:0 4px 12px rgba(91,33,182,.25);margin:-14px -12px 12px}
+.bar .mn{font-weight:700;font-size:15px}
+.bar .clock{font-weight:700;font-size:15px;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px}
+.bar .clock.low{background:#dc2626}
+.btn{display:inline-block;border:0;border-radius:14px;padding:12px 16px;font-family:inherit;font-size:15px;font-weight:700;background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purple-d);cursor:pointer}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--purple-d)}
+.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:11px;box-shadow:0 3px 0 var(--purple-d)}
+.btn.gray{background:#fff;color:var(--purple-d);border:2px solid var(--purple-mid);box-shadow:none}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #0f7a37}
+.namebox{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 12px;margin:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.namebox label{font-weight:700;font-size:14px}
+.namebox input{flex:1;min-width:140px;border:2px solid var(--line);border-radius:11px;padding:9px 10px;font-family:inherit;font-size:15px}
+.privacy{font-size:12px;color:var(--ink-soft);width:100%}
+
+.sec{background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px;margin:12px 0;box-shadow:var(--shadow)}
+.sec h3{margin:0 0 4px;font-size:16px;color:var(--purple-d);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sec h3 small{font-size:12px;font-weight:700;color:var(--pink-d);background:#ffe9f2;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.q{border-top:1px dashed var(--line);padding:12px 0 6px;margin-top:10px}
+.q:first-of-type{border-top:0;margin-top:4px}
+.qh{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14.5px}
+.qn{background:var(--purple-l);color:var(--purple-d);border-radius:9px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+.qm{margin-inline-start:auto;font-size:11.5px;color:var(--ink-soft);white-space:nowrap;background:#f7f3ff;border-radius:999px;padding:2px 8px}
+.qtext{flex:1}
+.qtext .en{display:block;margin-top:2px;font-size:15px;line-height:1.5}
+.opts{display:grid;gap:8px;margin:10px 0 0}
+.opt{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;cursor:pointer;font-size:14.5px}
+.opt .k{font-weight:700;color:var(--purple-d);min-width:18px}
+.opt .en{flex:1}
+.opt.pick{border-color:var(--purple);background:#faf5ff}
+.opt.ok{border-color:var(--green);background:#eafaf0}
+.opt.no{border-color:var(--red);background:#fdecec}
+.opt.dim{opacity:.55}
+.tf{display:flex;gap:8px;margin-top:8px}
+.tf button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tf button.ok{border-color:var(--green);background:#eafaf0;color:#0f7a37}
+.tf button.no{border-color:var(--red);background:#fdecec;color:#a11}
+.gapbox{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{background:#f3e8ff;border:2px solid var(--purple-mid);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--purple-d);font-weight:700}
+.passage{background:#fbf8ff;border:2px dashed var(--purple-mid);border-radius:14px;padding:10px;font-size:14px;line-height:1.6;margin:8px 0}
+.gapin{display:inline-block;width:110px;border:0;border-bottom:2px solid var(--purple);background:#fff;font-family:"Trebuchet MS",Arial,sans-serif;font-size:14px;padding:0 4px;margin:0 2px;text-align:center;direction:ltr}
+.gapin.ok{border-color:var(--green);background:#eafaf0}
+.gapin.no{border-color:var(--red);background:#fdecec}
+textarea.ans{width:100%;min-height:66px;border:2px solid var(--line);border-radius:12px;padding:9px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:14.5px;direction:ltr;text-align:left;margin-top:8px}
+input.line{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:14.5px;direction:ltr;text-align:left;margin-top:8px}
+.fb{margin-top:8px;border-radius:12px;padding:9px 10px;font-size:13.5px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#eafaf0;border:2px solid #9be0b6}
+.fb.part{background:#fff7e6;border:2px solid #ffd98a}
+.fb.no{background:#fdecec;border:2px solid #f5b5b5}
+.fb .mk{font-weight:700}
+.fb .why{margin-top:4px;color:var(--ink)}
+.fb .model{margin-top:6px;background:#fff;border-radius:9px;padding:7px 9px;font-size:13px}
+.fb .model b{color:var(--purple-d)}
+.checkbtn{margin-top:8px}
+.ansbox{background:#f7f3ff;border:2px dashed #b79cff;border-radius:14px;padding:10px;margin-top:8px}
+.anslbl{display:block;font-weight:700;font-size:13px;color:#5b21b6;margin-bottom:6px}
+.ansbox textarea.ans{background:#fff;border:2px solid #b79cff;min-height:78px}
+.ansbox textarea.ans.locked{background:#ece7f7;border-color:#c9bdf0;color:#3f3a55;cursor:not-allowed;box-shadow:inset 0 0 0 2px #d9cff2}
+.ansrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn[disabled]{opacity:.55;filter:grayscale(.55);cursor:not-allowed;box-shadow:none;transform:none}
+.lockhint{font-size:12.5px;color:#8a7ba8;margin-top:6px}
+.lockhint.warn{color:#c2410c;font-weight:700}
+.lockbadge{display:none;font-size:12.5px;color:#0f7a37;font-weight:700;margin-top:6px}
+.lockbadge.on{display:block}
+.modelbox{display:none;margin-top:8px;background:#fff;border:2px solid #9be0b6;border-radius:12px;padding:9px 10px;font-size:13px}
+.modelbox.on{display:block}
+.modelbox b{color:#0f7a37}
+.listenbox{background:#fff8fc;border:2px dashed var(--pink);border-radius:14px;padding:10px;margin-top:8px}
+.listenbox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.listenbox button{border:0;border-radius:11px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--pink);color:#fff;box-shadow:0 3px 0 var(--pink-d)}
+.listenbox button.stop{background:#fff;color:var(--pink-d);border:2px solid var(--pink);box-shadow:none}
+.listenbox .hint{font-size:12.5px;color:var(--ink-soft)}
+#scriptBox{display:none;margin-top:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px;font-size:14px}
+#finishBtn{width:100%;margin:16px 0 6px;font-size:16.5px}
+#result{margin-top:8px}
+.scorecard{background:linear-gradient(160deg,#fff,#faf5ff);border:3px solid var(--purple-mid);border-radius:22px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.scorecard .big{font-size:40px;font-weight:700;color:var(--purple-d);line-height:1.1}
+.scorecard .msg{font-size:17px;font-weight:700;margin-top:4px}
+.scorecard .sub{font-size:13px;color:var(--ink-soft)}
+.wrongs{margin-top:12px;text-align:right;font-size:13.5px}
+.wrongs li{margin-bottom:6px}
+.sendbox{margin:14px 0;padding:12px;border:3px dashed var(--purple);border-radius:18px;background:#fff;font-size:14px}
+.sendbox .st{font-size:12.5px;color:var(--ink-soft)}
+/* certificate - same design as the Prep 2 exam site */
+#certov{display:none;position:fixed;inset:0;background:rgba(20,20,60,.9);z-index:20000;overflow:auto;padding:12px;text-align:center}
+#certbox{margin:0 auto;position:relative;direction:ltr}
+#certov .bar{margin:10px 0}
+#certov .bar button{font-family:inherit;font-size:16px;font-weight:700;border:0;border-radius:22px;padding:10px 18px;margin:4px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#cert{direction:ltr;transform-origin:top left;line-height:1.2;font-weight:normal;font-size:16px;width:1123px;height:794px;position:relative;background:linear-gradient(135deg,#fffdf2,#fff3d6);font-family:Georgia,'Times New Roman',serif;color:#2a2a5a;overflow:hidden;margin:0 auto}
+.ct-b1{position:absolute;inset:14px;border:10px solid var(--gold);border-radius:20px}
+.ct-b2{position:absolute;inset:36px;border:4px dashed var(--a);border-radius:14px}
+.ct-b3{position:absolute;inset:50px;border:3px solid var(--a2);border-radius:10px}
+.ct-corner{position:absolute;width:90px;height:90px}
+.ct-c1{left:62px;top:62px}.ct-c2{right:62px;top:62px;transform:scaleX(-1)}.ct-c3{left:62px;bottom:62px;transform:scaleY(-1)}.ct-c4{right:62px;bottom:62px;transform:scale(-1,-1)}
+.ct-in{position:absolute;inset:70px 90px;text-align:center}
+.ct-top{font-family:Arial,sans-serif;font-weight:700;font-size:22px;letter-spacing:4px;color:var(--a);margin-top:6px}
+#cert h1{margin:6px 0 0;font-size:74px;line-height:1;font-style:italic;color:#0e9aa7;background:linear-gradient(90deg,var(--a),var(--a2),#d6417f,#e0661f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ct-sub{font-size:26px;margin-top:6px;color:var(--a2);font-family:Arial,sans-serif;font-weight:700;letter-spacing:2px}
+.ct-pres{font-size:26px;margin-top:20px;font-style:italic;color:#444}
+.ct-name{font-size:66px;font-weight:700;color:#d6417f;margin:6px auto 0;border-bottom:5px solid var(--gold);display:inline-block;min-width:520px;padding:0 24px;font-family:'Brush Script MT','Segoe Script',cursive,Georgia}
+.ct-txt{font-size:26px;margin-top:18px;line-height:1.5;color:#333}
+.ct-txt b{color:var(--a)}
+.ct-score{display:inline-block;margin-top:10px;background:#fff;border:4px solid #1a9a5a;color:#0b7a28;border-radius:40px;padding:6px 30px;font-size:29px;font-weight:700;font-family:Arial,sans-serif}
+.ct-foot{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-around;align-items:flex-end;font-family:Arial,sans-serif}
+.ct-sig{width:300px;text-align:center}.ct-sig .ct-l{border-top:3px solid #2a2a5a;margin-top:6px;padding-top:4px;font-size:25px;font-weight:700}
+.ct-sig small{font-size:17px;color:#555;display:block}
+.ct-sig .ct-s{font-family:'Brush Script MT','Segoe Script',cursive,Georgia;font-size:38px;color:var(--a);height:44px;white-space:nowrap}
+.ct-date{font-size:21px;font-weight:700}
+@media print{@page{size:A4 landscape;margin:0}body *{visibility:hidden}#certov,#certov *{visibility:visible}#certov{position:absolute;left:0;top:0;width:100%;background:#fff;padding:0;overflow:visible}#certov .bar{display:none}#certbox{width:297mm!important;height:210mm!important}#cert{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero" id="homeHero">
+  <div class="badge" style="font-family:Inter,Arial,sans-serif;font-size:19px;font-weight:700">EN</div>
+  <h1>Mr. Mohammed Gamal</h1>
+  <div class="sub">مراجعة ليلة الامتحان &middot; الصف السادس الابتدائي &middot; الترم الأول</div>
+  <div class="count">١٠ نماذج امتحانات كاملة &middot; كل نموذج ٣٠ درجة</div>
+</header>
+
+<div id="home">
+  <div class="note">اختار نموذج وابدأ. كل نموذج ٣٠ درجة ومعاه ساعة ونص. التصحيح بيحصل لوحده بعد كل سؤال، وفي شرح «ليه؟» تحت كل إجابة.</div>
+  <div class="mgrid" id="mg"></div>
+</div>
+
+<div id="exam">
+  <div class="bar">
+    <span class="mn" id="mn">نموذج</span>
+    <span class="clock" id="clock">90:00</span>
+  </div>
+  <button class="btn sm gray" id="back">كل النماذج</button>
+  <div class="namebox">
+    <label for="nm">اسمك:</label>
+    <input id="nm" placeholder="اكتب اسمك هنا">
+    <div class="privacy">اسمك ودرجتك بيوصلوا لمستر محمد عشان يتابع مستواك.</div>
+  </div>
+  <div id="paper"></div>
+  <button class="btn green" id="finishBtn">خلص الامتحان وشوف النتيجة</button>
+  <div id="result"></div>
+</div>
+
+</div>
+
+<div id="certov"><div class="bar"><button id="cprint" style="background:#1a9a4a;color:#fff">Print / Save as PDF</button><button id="cclose" style="background:#fff;color:#243056">Close &#10007;</button></div>
+<div id="certbox"><div id="cert">
+<div class="ct-b1"></div><div class="ct-b2"></div><div class="ct-b3"></div>
+<svg class="ct-corner ct-c1" viewBox="0 0 90 90"><path d="M0 0h90v14H14v76H0z" fill="#d6a21c"/><circle cx="34" cy="34" r="12" fill="#0e9aa7"/><circle cx="34" cy="34" r="5" fill="#fff"/></svg>
+<svg class="ct-corner ct-c2" viewBox="0 0 90 90"><path d="M0 0h90v14H14v76H0z" fill="#d6a21c"/><circle cx="34" cy="34" r="12" fill="#3b4fd8"/><circle cx="34" cy="34" r="5" fill="#fff"/></svg>
+<svg class="ct-corner ct-c3" viewBox="0 0 90 90"><path d="M0 0h90v14H14v76H0z" fill="#d6a21c"/><circle cx="34" cy="34" r="12" fill="#12B981"/><circle cx="34" cy="34" r="5" fill="#fff"/></svg>
+<svg class="ct-corner ct-c4" viewBox="0 0 90 90"><path d="M0 0h90v14H14v76H0z" fill="#d6a21c"/><circle cx="34" cy="34" r="12" fill="#F0554E"/><circle cx="34" cy="34" r="5" fill="#fff"/></svg>
+<div class="ct-in">
+<div class="ct-top">PRIMARY 6 ENGLISH</div>
+<h1>Certificate</h1>
+<div class="ct-sub">OF APPRECIATION</div>
+<div class="ct-pres">This certificate is proudly presented to</div>
+<div class="ct-name" id="cname">Student</div>
+<div class="ct-txt">for working hard in the English exam.<br><b id="ctmsg"></b></div>
+<div class="ct-score" id="cscore">Score: 0 / 30</div>
+<div class="ct-foot">
+<div class="ct-date" id="cdate"></div>
+<svg width="120" height="130" viewBox="0 0 120 130"><path d="M30 0l20 50h20L90 0z" fill="#0e9aa7"/><path d="M42 0l18 46 18-46z" fill="#d6417f"/><circle cx="60" cy="82" r="40" fill="#f5b800" stroke="#c98c00" stroke-width="5"/><circle cx="60" cy="82" r="30" fill="#ffd84a" stroke="#fff" stroke-width="3"/><path d="M60 58l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#d6417f"/></svg>
+<div class="ct-sig"><div class="ct-s">Mohammed Gamal</div><div class="ct-l">Mr. Mohammed Gamal<small>English Teacher</small></div></div>
+</div></div></div></div></div>
+<div id="toast"></div>
+
+<script src="night-exams1.js"></script>
+<script src="night-exams2.js"></script>
+<script>
+/* ================= results sheet (same sheet as before) ================= */
+var SHEET_URL='https://script.google.com/macros/s/AKfycbxtR0JfWdwq3vWRpKCei_i2lhk4K8XXj5MmaVVGYDOXx0GfeSeniPgKuHQGrD1ODLi0/exec';
+var SEND_KEY='p6sent_';
+function postResult(p){
+ return fetch(SHEET_URL,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
+  .then(function(r){return r.text().then(function(t){
+    if(!r.ok)return 'rejected';
+    var j=null;try{j=JSON.parse(t)}catch(e){}
+    if(j&&typeof j==='object'){ if(j.ok===false||j.error)return 'rejected'; return 'sent'; }
+    if(/<html|<body|script function not found/i.test(t||''))return 'rejected';
+    return 'unclear';
+  });},function(){return navigator.onLine===false?'offline':'unclear';});
+}
+
+/* ================= helpers ================= */
+function $(id){return document.getElementById(id)}
+function toast(t){var el=$('toast');el.textContent=t;el.className='show';setTimeout(function(){el.className=''},1600)}
+function fmt(n){return (Math.round(n*10)/10).toString()}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+var CONTRACT={ "doesn't":"does not","isn't":"is not","aren't":"are not","mustn't":"must not","can't":"can not","cannot":"can not","couldn't":"could not","shouldn't":"should not","wasn't":"was not","weren't":"were not","didn't":"did not","don't":"do not","let's":"let us","i'm":"i am","it's":"it is","that's":"that is","he's":"he is","she's":"she is","they're":"they are","we're":"we are","you're":"you are" };
+function words(s){
+ s=String(s||'').toLowerCase().replace(/[’‘]/g,"'");
+ Object.keys(CONTRACT).forEach(function(k){ s=s.split(k).join(CONTRACT[k]); });
+ s=s.replace(/[^a-z0-9' ]+/g,' ').replace(/'/g,'').replace(/\s+/g,' ').trim();
+ return s?s.split(' '):[];
+}
+var STOP={a:1,an:1,the:1,is:1,am:1,are:1,was:1,were:1,be:1,been:1,to:1,of:1,in:1,on:1,at:1,for:1,and:1,or:1,it:1,its:1,they:1,them:1,their:1,he:1,she:1,his:1,her:1,we:1,our:1,you:1,your:1,i:1,my:1,me:1,this:1,that:1,these:1,those:1,with:1,by:1,from:1,as:1,so:1,but:1,not:1,no:1,do:1,does:1,did:1,has:1,have:1,had:1,will:1,can:1,there:1,also:1,very:1,more:1,some:1,any:1,all:1,one:1,into:1,about:1,because:1};
+function stem(w){
+ w=w.replace(/'s$/,'');
+ if(w.length>4&&/(ies)$/.test(w))return w.slice(0,-3)+'y';
+ if(w.length>4&&/(ing|ed)$/.test(w))return w.slice(0,-3);
+ if(w.length>4&&/es$/.test(w))return w.slice(0,-2);
+ if(w.length>3&&/s$/.test(w))return w.slice(0,-1);
+ if(w.length>5&&/ly$/.test(w))return w.slice(0,-2);
+ return w;
+}
+function keyTokens(keys){
+ var out=[];
+ (keys||[]).forEach(function(k){
+  var ws=words(k).filter(function(w){return !STOP[w]});
+  if(ws.length)out.push(ws.map(stem));
+ });
+ return out;
+}
+function coverage(text,keys){
+ var have={}; words(text).forEach(function(w){have[stem(w)]=1});
+ var kt=keyTokens(keys); if(!kt.length)return 1;
+ var hit=0;
+ kt.forEach(function(group){ if(group.every(function(w){return have[w]}))hit++; });
+ return hit/kt.length;
+}
+function norm(s){
+ s=String(s||'').toLowerCase().replace(/[’‘]/g,"'");
+ Object.keys(CONTRACT).forEach(function(k){ s=s.split(k).join(CONTRACT[k]); });
+ return s.replace(/[^a-z0-9' ]+/g,' ').replace(/'/g,'').replace(/\s+/g,' ').trim();
+}
+function sameSentence(a,b){ return norm(a)===norm(b) }
+
+/* sentence scoring: compare the words only.
+   Ignore case, ignore punctuation inside the sentence (commas etc.),
+   collapse extra spaces, and a missing final full stop is fine.
+   Anything that changes the words or their order is still wrong. */
+function punctScore(given,model){
+ var g=String(given||'').trim(), m=String(model||'').trim();
+ if(!g)return {marks:0,note:'مفيش إجابة'};
+ var gw=words(g), mw=words(m);
+ if(!mw.length)return {marks:2,note:'كل حاجة صح'};
+ if(gw.join(' ')===mw.join(' '))return {marks:2,note:'كل حاجة صح'};
+ if(gw.slice().sort().join(' ')===mw.slice().sort().join(' '))
+   return {marks:1,note:'الترتيب مش زي الإجابة النموذجية'};
+ var missing=mw.filter(function(w){return gw.indexOf(w)<0});
+ if(missing.length)
+   return {marks:0,note:'الكلمات مش زي الإجابة النموذجية — ناقص: '+missing.slice(0,4).join(', ')};
+ return {marks:0,note:'الكلمات مش زي الإجابة النموذجية'};
+}
+
+/* ================= marks ================= */
+var M={listen:0.5,mcq:0.5,gap:0.5,readmcq:1,open:[1.5,1.5,2],form:2,order:1,punct:2,writing:7};
+var TOTAL=30;
+
+/* ================= state ================= */
+var cur=null, got={}, timerId=null, left=40*60, finished=false;
+
+/* ================= grid ================= */
+function buildGrid(){
+ var g=$('mg'); g.innerHTML='';
+ (window.EXAMS||[]).forEach(function(m){
+  var a=document.createElement('a'); a.className='mcard'; a.href='#m'+m.id;
+  a.innerHTML='<span class="star" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f3e8ff;color:#5b21b6;font-weight:700;font-size:15px;margin-bottom:2px">'+m.id+'</span><b>'+m.title+'</b><span>٣٠ درجة &middot; ساعة ونص</span>';
+  a.onclick=function(e){e.preventDefault(); openExam(m.id)};
+  g.appendChild(a);
+ });
+}
+
+/* ================= exam ================= */
+function openExam(id){
+ var m=(window.EXAMS||[]).filter(function(x){return x.id===id})[0]; if(!m)return;
+ cur=m; got={}; finished=false;
+ $('home').style.display='none'; $('homeHero').style.display='none';
+ $('exam').style.display='block'; $('result').innerHTML='';
+ $('mn').textContent=m.title+' · ٣٠ درجة';
+ left=90*60; startTimer(); window.scrollTo(0,0);
+ render(m);
+}
+function startTimer(){
+ if(timerId)clearInterval(timerId);
+ paint();
+ timerId=setInterval(function(){
+  left--; paint();
+  if(left<=0){ clearInterval(timerId); finish(true); }
+ },1000);
+}
+function paint(){
+ var c=$('clock'); if(!c)return;
+ var mm=Math.max(0,Math.floor(left/60)), ss=Math.max(0,left%60);
+ c.textContent=mm+':'+(ss<10?'0':'')+ss;
+ if(left<=300)c.className='clock low'; else c.className='clock';
+}
+
+function secHTML(title, marks){return '<div class="sec"><h3>'+title+'<small>'+marks+'</small></h3>'}
+
+function render(m){
+ var h='';
+ /* ---- A. Listening ---- */
+ h+=secHTML('A. Listening · الاستماع','٢ درجة');
+ h+='<div class="listenbox"><div class="row"><button id="playBtn">اسمع</button><button class="stop" id="stopBtn">وقف</button><button class="stop" id="scriptBtn">شوف السكريبت</button></div>'+
+    '<audio id="aud" preload="none" style="display:none"></audio>'+
+    '<div class="hint" id="listenHint">اسمع نص الاستماع الأول، وبعدين حل الأسئلة.</div>'+
+    '<div id="scriptBox" class="en">'+esc(m.script)+'</div></div>';
+ m.listen.forEach(function(it,i){
+  h+='<div class="q" id="q_l'+i+'"><div class="qh"><span class="qn">'+(i+1)+'</span><span class="qtext"><span class="en">'+esc(it.t)+'</span></span><span class="qm">0.5 درجة</span></div>'+
+     '<div class="tf"><button data-i="'+i+'" data-v="T">T ✔ صح</button><button data-i="'+i+'" data-v="F">F ✘ غلط</button></div>'+
+     '<div class="fb" id="fb_l'+i+'"></div></div>';
+ });
+ h+='</div>';
+
+ /* ---- B. Reading ---- */
+ h+=secHTML('B. Reading · القراءة','١١ درجة');
+ h+='<div class="q"><div class="qh"><span class="qn">2</span><span class="qtext">Choose the correct answer:<span class="en">Choose a, b, c or d.</span></span><span class="qm">٢ درجة</span></div>';
+ m.mcq.forEach(function(it,i){
+  h+='<div style="margin-top:10px"><div class="en" style="font-size:14.5px;font-weight:700">'+(i+1)+'. '+esc(it.q)+'</div><div class="opts" data-mcq="'+i+'">';
+  it.o.forEach(function(op,j){
+   h+='<button class="opt" data-mcq="'+i+'" data-o="'+j+'"><span class="k">'+'abcd'.charAt(j)+'</span><span class="en">'+esc(op)+'</span></button>';
+  });
+  h+='</div><div class="fb" id="fb_m'+i+'"></div></div>';
+ });
+ h+='</div>';
+
+ /* gap fill */
+ h+='<div class="q"><div class="qh"><span class="qn">3</span><span class="qtext">Read and complete the text:<span class="en">Complete with the words in the box.</span></span><span class="qm">٢ درجة</span></div>'+
+    '<div class="gapbox">'+m.gap.words.map(function(w){return '<span class="chip en">'+esc(w)+'</span>'}).join('')+'</div>'+
+    '<div class="passage en" id="gapText"></div></div>';
+
+ /* reading passage */
+ h+='<div class="q"><div class="qh"><span class="qn">4</span><span class="qtext">Read the text and answer the questions:<span class="en">Read the passage, then answer.</span></span><span class="qm">٧ درجات</span></div>'+
+    '<div class="passage en">'+esc(m.read.passage)+'</div>';
+ m.read.mcq.forEach(function(it,i){
+  h+='<div style="margin-top:10px"><div class="en" style="font-size:14.5px;font-weight:700">'+(i+1)+'. '+esc(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(op,j){
+   h+='<button class="opt" data-rmcq="'+i+'" data-o="'+j+'"><span class="k">'+'abcd'.charAt(j)+'</span><span class="en">'+esc(op)+'</span></button>';
+  });
+  h+='</div><div class="fb" id="fb_rm'+i+'"></div></div>';
+ });
+ m.read.open.forEach(function(it,i){
+  var mk=M.open[i]||1.5;
+  h+='<div style="margin-top:12px"><div class="en" style="font-size:14.5px;font-weight:700">'+(i+3)+'. '+esc(it.q)+' <span class="qm">'+fmt(mk)+' درجة</span></div>'+
+     '<div class="ansbox"><label class="anslbl" for="ta_o'+i+'">اكتب إجابتك هنا:</label>'+
+     '<textarea class="ans" id="ta_o'+i+'" placeholder="Type your answer here..."></textarea>'+
+     '<div class="ansrow"><button class="btn sm confirmbtn" data-confirm="o'+i+'">تأكيد الإجابة</button>'+
+     '<button class="btn sm gray modelbtn" id="mb_o'+i+'" data-model="o'+i+'" disabled>شوف الإجابة 🔒</button></div>'+
+     '<div class="lockhint" id="lh_o'+i+'">اكتب إجابتك الأول، وبعدها تقدر تشوف الإجابة.</div>'+
+     '<div class="lockbadge" id="lb_o'+i+'">✔ إجابتك متأكدة ومقفولة، مش هتقدر تغيرها.</div>'+
+     '<div class="modelbox" id="mx_o'+i+'"></div>'+
+     '<div class="fb" id="fb_o'+i+'"></div></div></div>';
+ });
+ h+='</div>';
+
+ /* ---- C. Writing ---- */
+ h+=secHTML('C. Writing · الكتابة','١٧ درجة');
+ h+='<div class="q"><div class="qh"><span class="qn">5</span><span class="qtext">Write the correct form of the word(s) between brackets:<span class="en">Correct form.</span></span><span class="qm">٤ درجات</span></div>';
+ m.form.forEach(function(it,i){
+  h+='<div style="margin-top:10px"><div class="en" style="font-size:14.5px">'+(i+1)+'. '+esc(it.q)+' <span class="qm">٢ درجة</span></div>'+
+     '<input class="line" id="in_f'+i+'" placeholder="Your answer..."><div class="fb" id="fb_f'+i+'"></div></div>';
+ });
+ h+='</div>';
+
+ h+='<div class="q"><div class="qh"><span class="qn">6</span><span class="qtext">Put the words in the correct order:<span class="en">Reorder the words.</span></span><span class="qm">٢ درجة</span></div>';
+ m.order.forEach(function(it,i){
+  h+='<div style="margin-top:10px"><div class="en" style="font-size:14.5px">'+(i+1)+'. '+esc(it.words)+'</div>'+
+     '<input class="line" id="in_o'+i+'" placeholder="Write the sentence..."><div class="fb" id="fb_ord'+i+'"></div></div>';
+ });
+ h+='</div>';
+
+ h+='<div class="q"><div class="qh"><span class="qn">7</span><span class="qtext">Punctuate the following:<span class="en">Add capitals and punctuation.</span></span><span class="qm">٤ درجات</span></div>';
+ m.punct.forEach(function(it,i){
+  h+='<div style="margin-top:10px"><div class="en" style="font-size:14.5px">'+(i+1)+'. '+esc(it.q)+'</div>'+
+     '<input class="line" id="in_p'+i+'" placeholder="Write it correctly..."><div class="fb" id="fb_p'+i+'"></div></div>';
+ });
+ h+='</div>';
+
+ h+='<div class="q"><div class="qh"><span class="qn">8</span><span class="qtext">Write a text of SIXTY (60) words:<span class="en">'+esc(m.writing.type)+' · '+esc(m.writing.title)+'</span></span><span class="qm">٧ درجات</span></div>'+
+    '<div style="font-size:13.5px;color:#5b4a6f;margin-top:4px">Guiding elements: <b class="en" style="display:inline">'+esc(m.writing.hints)+'</b></div>'+
+    '<div class="ansbox"><label class="anslbl" for="ta_w">اكتب إجابتك هنا:</label>'+
+    '<textarea class="ans" id="ta_w" style="min-height:130px" placeholder="Write your paragraph here..."></textarea>'+
+    '<div style="font-size:12.5px;color:#5b4a6f;margin-top:4px" id="wc">0 كلمة</div>'+
+    '<div class="ansrow"><button class="btn sm confirmbtn" data-confirm="w">تأكيد الإجابة</button>'+
+    '<button class="btn sm gray modelbtn" id="mb_w" data-model="w" disabled>شوف الإجابة 🔒</button></div>'+
+    '<div class="lockhint" id="lh_w">اكتب إجابتك الأول، وبعدها تقدر تشوف الإجابة.</div>'+
+    '<div class="lockbadge" id="lb_w">✔ إجابتك متأكدة ومقفولة، مش هتقدر تغيرها.</div>'+
+    '<div class="modelbox" id="mx_w"></div>'+
+    '<div class="fb" id="fb_w"></div></div></div>';
+
+ $('paper').innerHTML=h;
+ bind(m);
+}
+
+/* ================= binding ================= */
+function bind(m){
+ $('playBtn').onclick=function(){ playListening(m) };
+ $('stopBtn').onclick=function(){ stopListening() };
+ $('scriptBtn').onclick=function(){ var b=$('scriptBox'); var on=b.style.display==='block'; b.style.display=on?'none':'block'; this.textContent=on?'شوف السكريبت':'اخفي السكريبت' };
+
+ /* listening */
+ Array.prototype.forEach.call(document.querySelectorAll('.tf button'),function(b){
+  b.onclick=function(){
+   var i=+b.dataset.i, v=b.dataset.v, it=m.listen[i];
+   Array.prototype.forEach.call(b.parentNode.children,function(x){x.className=''});
+   var ok=(v===it.a); b.className=ok?'ok':'no';
+   if(!ok){ Array.prototype.forEach.call(b.parentNode.children,function(x){ if(x.dataset.v===it.a)x.className='ok' }) }
+   addMark('l'+i, M.listen, ok?M.listen:0);
+   fb('fb_l'+i, ok?'ok':'no', (ok?'✔ ':'✘ ')+'الإجابة الصح: '+it.a, it.why, null);
+  };
+ });
+
+ /* choose */
+ Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
+  b.onclick=function(){
+   var isR=b.dataset.rmcq!==undefined;
+   var i=+(isR?b.dataset.rmcq:b.dataset.mcq), j=+b.dataset.o;
+   var it=isR?m.read.mcq[i]:m.mcq[i];
+   var box=b.parentNode;
+   Array.prototype.forEach.call(box.children,function(x){x.className='opt'});
+   var ok=(j===it.a);
+   b.className='opt '+(ok?'ok':'no');
+   if(!ok){ Array.prototype.forEach.call(box.children,function(x){ if(+x.dataset.o===it.a)x.className='opt ok' }) }
+   var mk=isR?M.readmcq:M.mcq;
+   addMark((isR?'rm':'m')+i, mk, ok?mk:0);
+   fb('fb_'+(isR?'rm':'m')+i, ok?'ok':'no', (ok?'✔ ':'✘ ')+'الإجابة الصح: '+'abcd'.charAt(it.a), it.why, null);
+  };
+ });
+
+ /* gap fill */
+ var gHtml='', parts=m.gap.text.split(/___\d___/);
+ for(var i=0;i<parts.length;i++){
+  gHtml+=esc(parts[i]);
+  if(i<parts.length-1) gHtml+='<input class="gapin" id="gap'+i+'" placeholder="'+(i+1)+'">';
+ }
+ $('gapText').innerHTML=gHtml;
+ var fbh=''; m.gap.ans.forEach(function(a,i){ fbh+='<div class="fb" id="fb_g'+i+'"></div>' }); $('gapText').insertAdjacentHTML('afterend',fbh);
+ m.gap.ans.forEach(function(a,i){
+  var inp=$('gap'+i); if(!inp)return;
+  inp.onblur=function(){ checkGap(m,i) };
+  inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); checkGap(m,i) } };
+ });
+
+ /* open answers */
+ Array.prototype.forEach.call(document.querySelectorAll('[data-confirm]'),function(b){
+  b.onclick=function(){ confirmWritten(m,b.dataset.confirm) };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll('[data-model]'),function(b){
+  b.onclick=function(){ showModel(m,b.dataset.model) };
+ });
+
+ /* form */
+ m.form.forEach(function(it,i){
+  var inp=$('in_f'+i);
+  inp.onblur=function(){ checkForm(m,i) };
+  inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); checkForm(m,i) } };
+ });
+ /* order */
+ m.order.forEach(function(it,i){
+  var inp=$('in_o'+i);
+  inp.onblur=function(){ checkOrder(m,i) };
+  inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); checkOrder(m,i) } };
+ });
+ /* punct */
+ m.punct.forEach(function(it,i){
+  var inp=$('in_p'+i);
+  inp.onblur=function(){ checkPunct(m,i) };
+  inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); checkPunct(m,i) } };
+ });
+ /* word count */
+ var ta=$('ta_w');
+ if(ta)ta.oninput=function(){ $('wc').textContent=words(ta.value).length+' كلمة' };
+ restoreWritten(m);
+}
+
+/* ================= marking ================= */
+function addMark(key,full,gotMark){
+ got[key]={full:full,mark:gotMark};
+}
+function fb(id,cls,head,why,model){
+ var el=$(id); if(!el)return;
+ el.className='fb show '+cls;
+ el.innerHTML='<div class="mk">'+head+'</div><div class="why">ليه؟ '+esc(why||'')+'</div>'+(model?'<div class="model en"><b>Model answer:</b> '+esc(model)+'</div>':'');
+}
+function checkGap(m,i){
+ var inp=$('gap'+i); if(!inp)return;
+ var want=m.gap.ans[i], ok=norm(inp.value)===norm(want);
+ inp.className='gapin '+(ok?'ok':'no');
+ addMark('g'+i,M.gap,ok?M.gap:0);
+ fb('fb_g'+i,ok?'ok':'no',(ok?'✔ صح':'✘ غلط — الصح: '+want),m.gap.why[i],null);
+}
+function checkForm(m,i){
+ var inp=$('in_f'+i); if(!inp)return;
+ var want=m.form[i].a, ok=norm(inp.value)===norm(want);
+ addMark('f'+i,M.form,ok?M.form:0);
+ fb('fb_f'+i,ok?'ok':'no',(ok?'✔ ٢/٢':'✘ ٠/٢ — الصح: '+want),m.form[i].why,null);
+}
+function checkOrder(m,i){
+ var inp=$('in_o'+i); if(!inp)return;
+ var it=m.order[i], want=it.a;
+ var ok=sameSentence(inp.value,want) || (it.alt||[]).some(function(x){return sameSentence(inp.value,x)});
+ addMark('ord'+i,M.order,ok?M.order:0);
+ fb('fb_ord'+i,ok?'ok':'no',(ok?'✔ ١/١':'✘ ٠/١'),m.order[i].why,want);
+}
+function checkPunct(m,i){
+ var inp=$('in_p'+i); if(!inp)return;
+ var want=m.punct[i].a, r=punctScore(inp.value,want);
+ addMark('p'+i,M.punct,r.marks);
+ fb('fb_p'+i,r.marks===2?'ok':(r.marks===1?'part':'no'),(r.marks===2?'✔ ':'')+r.marks+'/٢ — '+r.note,m.punct[i].why,want);
+}
+function storeAll(){ try{return JSON.parse(localStorage.getItem('p6ans_'+cur.id)||'{}')}catch(e){return {}} }
+function storePut(qid,rec){ var a=storeAll(); a[qid]=rec; try{localStorage.setItem('p6ans_'+cur.id,JSON.stringify(a))}catch(e){} }
+
+function calcOpen(m,i){
+ var it=m.read.open[i], txt=$('ta_o'+i).value, full=M.open[i]||1.5;
+ var w=words(txt).length, cov=coverage(txt,it.keys);
+ var ok=it.any?(w>=3):(w>=2 && cov>=0.35);
+ return {full:full, mark:ok?full:0, cls:ok?'ok':'no',
+   head:(ok?'✔ '+fmt(full)+'/'+fmt(full):'✘ ٠/'+fmt(full)+' — إجابتك ناقصة'), why:it.why, model:it.model};
+}
+function calcWriting(m){
+ var it=m.writing, txt=$('ta_w').value, w=words(txt).length, cov=coverage(txt,it.keys);
+ var len=w>=55?2:(w>=40?1:0);
+ var ideas=cov>=0.5?3:(cov>=0.35?2:(cov>=0.2?1:0));
+ var sents=(txt.match(/[.!?]/g)||[]).length;
+ var struct=sents>=4?2:(sents>=2?1:0);
+ var mark=Math.min(7,len+ideas+struct);
+ return {full:7, mark:mark, cls:mark>=6?'ok':(mark>=3?'part':'no'),
+   head:'✔ '+mark+'/٧ — الطول: '+len+'/٢ · الأفكار: '+ideas+'/٣ · الجمل: '+struct+'/٢ ('+w+' كلمة)', why:it.why, model:it.model};
+}
+function confirmWritten(m,qid){
+ var ta=$('ta_'+qid); if(!ta||ta.readOnly)return;
+ if(!ta.value.trim()){
+  var lh=$('lh_'+qid); lh.className='lockhint warn'; lh.textContent='اكتب إجابتك الأول وبعدين اضغط تأكيد الإجابة.';
+  ta.focus(); return;
+ }
+ var r=(qid==='w')?calcWriting(m):calcOpen(m,+qid.slice(1));
+ addMark(qid,r.full,r.mark);
+ fb('fb_'+qid,r.cls,r.head,r.why,null);
+ lockBox(qid,true);
+ storePut(qid,{t:ta.value,m:r.mark});
+}
+function lockBox(qid,withMark){
+ var ta=$('ta_'+qid); if(!ta)return;
+ ta.readOnly=true; ta.classList.add('locked'); ta.setAttribute('aria-readonly','true');
+ var cb=document.querySelector('[data-confirm="'+qid+'"]');
+ if(cb){ cb.disabled=true; cb.textContent='الإجابة متأكدة ✔'; }
+ var mb=$('mb_'+qid); if(mb){ mb.disabled=false; mb.innerHTML='شوف الإجابة'; }
+ var lh=$('lh_'+qid); if(lh){ lh.className='lockhint'; lh.textContent=''; lh.style.display='none'; }
+ var lb=$('lb_'+qid); if(lb)lb.className='lockbadge on';
+}
+function showModel(m,qid){
+ var it=(qid==='w')?m.writing:m.read.open[+qid.slice(1)];
+ var box=$('mx_'+qid); if(!box||!it)return;
+ box.className='modelbox on';
+ box.innerHTML='<b>Model answer:</b> <span class="en">'+esc(it.model)+'</span>';
+}
+function restoreWritten(m){
+ var saved=storeAll();
+ Object.keys(saved).forEach(function(qid){
+  var rec=saved[qid]; if(!rec)return;
+  var ta=$('ta_'+qid); if(!ta)return;
+  ta.value=rec.t||'';
+  var r=(qid==='w')?calcWriting(m):calcOpen(m,+qid.slice(1));
+  addMark(qid,r.full,rec.m||0);
+  fb('fb_'+qid,r.cls,(rec.m>0?'✔ ':'✘ ')+fmt(rec.m||0)+'/'+fmt(r.full)+(rec.m>0?'':' — راجع الإجابة'),r.why,null);
+  lockBox(qid,true);
+ });
+}
+
+/* ================= finish ================= */
+function scoreNow(){ var s=0; Object.keys(got).forEach(function(k){s+=got[k].mark}); return Math.round(s*10)/10 }
+function finish(auto){
+ if(finished)return; finished=true;
+ if(timerId)clearInterval(timerId);
+ var sc=scoreNow(), name=($('nm').value||'').trim();
+ var msg= sc>=27?'ممتاز جدًا! زي الفل 🏆':(sc>=24?'شغل عظيم 👏':(sc>=18?'كويس، كمّل كده 💪':'محتاج تراجع تاني 📚'));
+ var wrong=[];
+ (window.EXAMS||[]).forEach(function(){});
+ /* build wrong list */
+ var m=cur;
+ m.listen.forEach(function(it,i){ var g=got['l'+i]; if(g&&g.mark<g.full) wrong.push('Listening '+(i+1)+': '+it.t) });
+ m.mcq.forEach(function(it,i){ var g=got['m'+i]; if(g&&g.mark<g.full) wrong.push('Choose '+(i+1)+': '+it.q) });
+ m.gap.ans.forEach(function(a,i){ var g=got['g'+i]; if(g&&g.mark<g.full) wrong.push('Complete the text '+(i+1)+': الصح '+a) });
+ m.read.mcq.forEach(function(it,i){ var g=got['rm'+i]; if(g&&g.mark<g.full) wrong.push('Reading '+(i+1)+': '+it.q) });
+ m.read.open.forEach(function(it,i){ var g=got['o'+i]; if(g&&g.mark<g.full) wrong.push('Reading '+(i+3)+': '+it.q) });
+ m.form.forEach(function(it,i){ var g=got['f'+i]; if(g&&g.mark<g.full) wrong.push('Correct form '+(i+1)+': '+it.a) });
+ m.order.forEach(function(it,i){ var g=got['ord'+i]; if(g&&g.mark<g.full) wrong.push('Order '+(i+1)+': '+it.a) });
+ m.punct.forEach(function(it,i){ var g=got['p'+i]; if(g&&g.mark<g.full) wrong.push('Punctuation '+(i+1)+': '+it.a) });
+ if(got['w']&&got['w'].mark<7) wrong.push('Writing: راجع الإجابة');
+
+ var r=$('result');
+ r.innerHTML='<div class="scorecard"><div class="sub">'+esc(m.title)+'</div><div class="big">'+fmt(sc)+' / 30</div><div class="msg">'+msg+'</div>'+
+  '<div class="sub">'+(auto?'خلص الوقت!':'')+'</div>'+
+  '<div style="margin-top:10px"><button class="btn sm" id="showCert">شوف الشهادة</button></div>'+
+  (wrong.length?'<div class="wrongs"><b>راجع الغلطات دي:</b><ul>'+wrong.map(function(w){return '<li class="en" style="text-align:left">'+esc(w)+'</li>'}).join('')+'</ul></div>':'<div class="wrongs"><b>مفيش غلطات!</b></div>')+
+  '</div>';
+ r.scrollIntoView({behavior:'smooth'});
+ $('showCert').onclick=function(){ showCert(name,sc,m) };
+ showCert(name,sc,m);
+ sendResult(m,sc,name);
+}
+function fitCert(){
+ var w=Math.min(window.innerWidth-24,1123), k=w/1123;
+ $('cert').style.transform='scale('+k+')';
+ var b=$('certbox'); b.style.width=(1123*k)+'px'; b.style.height=(794*k)+'px';
+}
+function bandMsg(pct){
+ return pct>=90?'Excellent work!':pct>=70?'Good job!':pct>=50?'Well done, keep going!':"Keep practising, you'll get there!";
+}
+function showCert(name,sc,m){
+ var pct=TOTAL?Math.round(sc*100/TOTAL):0;
+ $('cname').textContent=name||'Student';
+ $('cscore').textContent='Score: '+fmt(sc)+' / '+TOTAL+'  ('+pct+'%)';
+ $('ctmsg').textContent='Night Revision \u00b7 Model '+m.id+' \u00b7 '+bandMsg(pct);
+ var d=new Date();
+ $('cdate').textContent='Date: '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear();
+ $('certov').style.display='block';
+ fitCert();
+ window.scrollTo(0,0);
+}
+window.addEventListener('resize',function(){ if($('certov').style.display==='block')fitCert() });
+$('finishBtn').onclick=function(){ finish(false) };
+$('cprint').onclick=function(){ window.print() };
+$('cclose').onclick=function(){ $('certov').style.display='none' };
+
+function sendResult(m,sc,name){
+ var box=document.createElement('div'); box.className='sendbox';
+ var p={name:name,model:'N'+m.id,score:sc,total:TOTAL};
+ var sent=false; try{sent=localStorage.getItem(SEND_KEY+m.id)==='1'}catch(e){}
+ box.innerHTML='<div>نتيجتك لمستر محمد: <b>'+esc(m.title)+'</b> — <b>'+fmt(sc)+' / 30</b></div>'+
+  (sent?'<div class="st" id="snote">اتبعتت لمستر محمد. شكرًا!</div>':'<button class="btn sm" id="sbtn">ابعت نتيجتي</button><div class="st" id="snote"></div>');
+ $('result').appendChild(box);
+ if(!name){ $('snote').textContent='اكتب اسمك الأول فوق.'; }
+ var b=$('sbtn'); if(b) b.onclick=function(){ doSend(p,m.id) };
+ if(!sent && name) doSend(p,m.id);
+}
+function doSend(p,mid){
+ var btn=$('sbtn'), note=$('snote');
+ if(btn){ btn.disabled=true }
+ if(note)note.textContent='بتبعت...';
+ postResult(p).then(function(v){
+  if(v==='sent'){ try{localStorage.setItem(SEND_KEY+mid,'1')}catch(e){} if(btn)btn.style.display='none'; if(note)note.textContent='اتبعتت لمستر محمد. شكرًا!'; }
+  else if(v==='offline'){ if(btn)btn.disabled=false; if(note)note.textContent='مفيش نت. جرّب تاني لما النت يرجع.'; }
+  else { if(btn)btn.disabled=false; if(note)note.textContent='مش اتبعتت. اضغط ابعت نتيجتي تاني.'; }
+ });
+}
+
+/* ================= listening audio ================= */
+var AUDIO_BASE='audio/night/';
+function audioSrc(m){ return AUDIO_BASE+'n'+(m.id<10?'0':'')+m.id+'.mp3' }
+function playListening(m){
+ var a=$('aud'); if(!a)return;
+ if(!a.dataset.ready){
+  a.src=audioSrc(m);
+  a.dataset.ready='1';
+  a.onerror=function(){
+   $('listenHint').textContent='الصوت مش متاح دلوقتي، فالموقع هيقرا النص بصوت الموبايل.';
+   a.dataset.failed='1'; speak(m.script);
+  };
+ }
+ if(a.dataset.failed){ speak(m.script); return }
+ try{ window.speechSynthesis&&window.speechSynthesis.cancel() }catch(e){}
+ a.currentTime=0;
+ var pr=a.play();
+ if(pr&&pr.catch)pr.catch(function(){ speak(m.script) });
+}
+function stopListening(){
+ var a=$('aud'); if(a){ try{a.pause()}catch(e){} }
+ try{window.speechSynthesis.cancel()}catch(e){}
+}
+
+/* ================= speech (fallback only) ================= */
+var voice=null;
+function pickVoice(){
+ try{
+  var vs=window.speechSynthesis.getVoices()||[];
+  for(var i=0;i<vs.length;i++){ if(/en[-_]GB/i.test(vs[i].lang)){voice=vs[i];return} }
+  for(var j=0;j<vs.length;j++){ if(/^en/i.test(vs[j].lang)){voice=vs[j];return} }
+ }catch(e){}
+}
+if(window.speechSynthesis){ pickVoice(); window.speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text){
+ try{
+  var s=window.speechSynthesis; s.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang='en-GB'; u.rate=0.92; if(voice)u.voice=voice;
+  s.speak(u);
+ }catch(e){ toast('الصوت مش متاح على الجهاز ده') }
+}
+
+/* ================= nav ================= */
+$('back').onclick=function(){
+ if(timerId)clearInterval(timerId);
+ try{window.speechSynthesis.cancel()}catch(e){}
+ $('exam').style.display='none'; $('home').style.display='block'; $('homeHero').style.display='block';
+ location.hash=''; window.scrollTo(0,0);
+};
+buildGrid();
+if(location.hash&&/^#m\d+$/.test(location.hash)){ openExam(+location.hash.slice(2)) }
+</script>
+</body>
+</html>
