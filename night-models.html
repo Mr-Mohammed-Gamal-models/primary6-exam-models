@@ -269,7 +269,7 @@ function keyTokens(keys){
  return out;
 }
 function coverage(text,keys){
- var have={}; words(text).forEach(function(w){have[stem(w)]=1});
+ var have={}; pairToks(words(text)).forEach(function(w){have[stem(w)]=1});
  var kt=keyTokens(keys); if(!kt.length)return 1;
  var hit=0;
  kt.forEach(function(group){ if(group.every(function(w){return have[w]}))hit++; });
@@ -280,7 +280,12 @@ function norm(s){
  Object.keys(CONTRACT).forEach(function(k){ s=s.split(k).join(CONTRACT[k]); });
  return s.replace(/[^a-z0-9' ]+/g,' ').replace(/'/g,'').replace(/\s+/g,' ').trim();
 }
-function sameSentence(a,b){ return norm(a)===norm(b) }
+/* مقارنة عادلة: علامات الترقيم والمسافات وحالة الحروف مش بتأثر على الدرجة */
+function sqz(s){return String(s==null?"":s).toLowerCase().replace(/[\u2019\u2018\u201c\u201d`\u00b4]/g,"").replace(/[^0-9a-z\u0600-\u06FF]+/g,"")}
+function sqzEq(a,b){var x=sqz(a);return !!x&&x===sqz(b)}
+function pairToks(a){var o=a.slice();for(var i=0;i<a.length-1;i++)o.push(a[i]+a[i+1]);return o}
+
+function sameSentence(a,b){ return norm(a)===norm(b)||sqzEq(a,b) }
 
 /* sentence scoring: compare the words only.
    Ignore case, ignore punctuation inside the sentence (commas etc.),
@@ -290,6 +295,7 @@ function punctScore(given,model){
  var g=String(given||'').trim(), m=String(model||'').trim();
  if(!g)return {marks:0,note:'مفيش إجابة'};
  var gw=words(g), mw=words(m);
+ if(sqzEq(g,m))return {marks:2,note:'كل حاجة صح'};
  if(!mw.length)return {marks:2,note:'كل حاجة صح'};
  if(gw.join(' ')===mw.join(' '))return {marks:2,note:'كل حاجة صح'};
  if(gw.slice().sort().join(' ')===mw.slice().sort().join(' '))
@@ -566,14 +572,14 @@ function fb(id,cls,head,why,model){
 }
 function checkGap(m,i){
  var inp=$('gap'+i); if(!inp)return;
- var want=m.gap.ans[i], ok=norm(inp.value)===norm(want);
+ var want=m.gap.ans[i], ok=norm(inp.value)===norm(want)||sqzEq(inp.value,want);
  inp.className='gapin '+(ok?'ok':'no');
  addMark('g'+i,M.gap,ok?M.gap:0);
  fb('fb_g'+i,ok?'ok':'no',(ok?'✔ صح':'✘ غلط — الصح: '+want),m.gap.why[i],null);
 }
 function checkForm(m,i){
  var inp=$('in_f'+i); if(!inp)return;
- var want=m.form[i].a, ok=norm(inp.value)===norm(want);
+ var want=m.form[i].a, ok=norm(inp.value)===norm(want)||sqzEq(inp.value,want);
  addMark('f'+i,M.form,ok?M.form:0);
  fb('fb_f'+i,ok?'ok':'no',(ok?'✔ ٢/٢':'✘ ٠/٢ — الصح: '+want),m.form[i].why,null);
 }
